@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reclassificador Fiscal · Transportes</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--verde:#0AE18C;--verde-esc:#00BF63;--ciano:#14C8FA;--cinza:#F2F2F2;--suave:#C9F7E2;--verm:#FF3131;--mudo:#6b6b6b;--linha:#e4e4e4}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,Montserrat,'Open Sans',sans-serif;font-weight:300;font-size:13.5px;color:#1a1a1a;background:#fafafa}
+b{font-weight:600}
+header{background:#000;padding:16px 32px}header img{height:38px;display:block}
+.grad{height:4px;background:linear-gradient(90deg,var(--verde),var(--ciano))}
+main{max-width:1400px;margin:0 auto;padding:24px 32px 48px}
+.painel{background:#fff;border:1px solid var(--linha);border-radius:12px;padding:20px 24px;margin-bottom:18px}
+h2{font-size:20px;font-weight:700;margin:0;letter-spacing:-.01em}
+h2+i{display:block;width:60px;height:3px;background:var(--verde);margin:6px 0 16px}
+.campos{display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+@media(max-width:800px){.campos{grid-template-columns:1fr}}
+label{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mudo);font-weight:500;margin-bottom:4px}
+input[type=text],input[type=password],select{font:inherit;font-weight:400;width:100%;padding:8px 10px;border:1px solid #c9c9c9;border-radius:8px;background:#fff}
+.drop{border:2px dashed #c4c4c4;background:var(--cinza);border-radius:12px;padding:20px 22px}
+.drop.sobre{border-color:var(--verde-esc);background:var(--suave)}
+.drop h3{margin:0 0 6px;font-size:16px;font-weight:600}
+.drop p{margin:0 0 14px;color:var(--mudo)}
+.btn{font:inherit;font-weight:500;border:1.5px solid #000;background:#fff;border-radius:999px;padding:9px 20px;cursor:pointer}
+.btn:hover{background:#000;color:#fff}
+.btn.cheio{background:#000;color:var(--verde);border-color:#000}
+.btn.cheio:hover{background:#222}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.nome{display:block;margin-top:10px;color:var(--mudo)}
+.erro{background:#ffe1e1;color:#b00000;border-radius:8px;padding:10px 14px;margin-top:12px;display:none}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:16px}
+.map .obrig{color:var(--verm)}
+.resumo{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.resumo span{background:var(--cinza);border-radius:999px;padding:4px 14px;font-size:12px}
+.barra{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.barra input,.barra select{width:auto;min-width:200px}
+.barra .esp{flex:1}
+.tw{overflow-x:auto;border:1px solid var(--linha);border-radius:10px}
+table{border-collapse:collapse;width:100%;min-width:1150px;background:#fff}
+th{background:#000;color:#fff;font-weight:500;font-size:11px;letter-spacing:.05em;text-transform:uppercase;text-align:left;padding:9px 10px;white-space:nowrap}
+th.n{background:#0b3d2a;border-bottom:3px solid var(--verde)}
+td{padding:9px 10px;border-top:1px solid var(--linha);vertical-align:top}
+tr.it{cursor:pointer}tr.it:hover td{background:#fafafa}
+.sub{font-size:11.5px;color:var(--mudo)}
+td.rec{font-weight:700;color:#00663a;white-space:nowrap}
+.c,.s{display:inline-block;border-radius:999px;padding:2px 9px;font-size:10px;font-weight:700;white-space:nowrap}
+.SIM{background:var(--suave);color:#00663a}.NAO{background:#ffe1e1;color:#b00000}.CONDICIONAL{background:#d8f4fd;color:#05627f}.PENDENTE{background:#e8e8e8;color:#444}
+.s.CONFERE{background:var(--suave);color:#00663a}.s.RECLASSIFICAR{background:#000;color:var(--verde)}.s.PEND{background:#e8e8e8;color:#444}.s.OBS{background:#fff3cd;color:#7a5a00}
+tr.dt td{background:#f6fffb;padding:14px 18px}
+.dg{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:900px){.dg{grid-template-columns:1fr}}
+.dg h4{margin:0 0 4px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--verde-esc);font-weight:700}
+.dg p{margin:0 0 10px}
+.cons{background:var(--suave);border-radius:10px;padding:10px 14px}
+.cons ul{margin:4px 0 0 18px;padding:0}
+.pag{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:10px;font-size:12px}
+.aviso{font-size:12px;color:var(--mudo);margin-top:12px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#usuario{color:#bdbdbd;font-size:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#usuario b{color:var(--verde)}
+.lk{font:inherit;font-size:12px;background:none;border:1px solid #555;color:#fff;border-radius:999px;padding:3px 12px;cursor:pointer}
+.lk:hover{border-color:var(--verde);color:var(--verde)}
+.painel2 .lk,td .lk,.modal .lk{color:#1a1a1a;border-color:#bbb}
+.painel2 .lk:hover,td .lk:hover,.modal .lk:hover{color:#00663a;border-color:var(--verde-esc)}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.82);display:flex;align-items:center;justify-content:center;z-index:50;padding:16px}
+.lbox{background:#0b0f0d;color:#fff;border:1px solid #222;border-radius:14px;padding:26px 28px;width:100%;max-width:400px}.lbox h2{color:#fff}.lbox label{color:#bbb}.lbox .btn.sec{background:transparent;color:#fff;border:1px solid #333}.lbox .sub{color:#aaa}
+.lbox input{margin-bottom:12px}.lbox .btn{width:100%;margin-top:4px}.lbox p{margin:10px 0 0}.lbox a{color:#00663a}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-start;justify-content:center;z-index:40;padding:32px 16px;overflow:auto}
+.mbox{background:#fff;border-radius:14px;padding:20px 24px;width:100%;max-width:1100px}
+.mtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.mbox table{min-width:700px}
+.nw{white-space:nowrap}
+.og{display:inline-block;margin-top:3px;font-size:10px;color:var(--mudo);border:1px solid #ddd;border-radius:999px;padding:0 8px}
+.og.mem{background:var(--suave);border-color:var(--suave);color:#00663a;font-weight:600}
+.ck1{width:28px}
+.slot{margin-top:12px}
+.form{background:#fff;border:1px solid var(--linha);border-radius:10px;padding:14px 16px;margin-top:6px}
+.form h4{margin:0 0 10px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--verde-esc);font-weight:700}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;margin-bottom:10px}
+@media(max-width:800px){.fg{grid-template-columns:1fr}}
+textarea{font:inherit;font-weight:400;width:100%;padding:8px 10px;border:1px solid #c9c9c9;border-radius:8px;margin-bottom:8px}
+label.ck{text-transform:none;letter-spacing:0;font-size:12.5px;color:#1a1a1a;font-weight:400;margin:6px 0 10px}
+.acoes{display:flex;gap:12px;align-items:center}
+.painel2{background:#f6fffb;border:1px solid var(--verde-esc);border-radius:12px;padding:14px 18px;margin-bottom:12px}
+.pt{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.okmsg{background:var(--suave);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:12.5px}
+.ic{font:inherit;font-size:15px;background:#fff;border:1px solid #bbb;border-radius:8px;width:32px;height:30px;cursor:pointer;color:#00663a}
+.ic:hover{border-color:var(--verde-esc);background:var(--suave)}
+.ac{text-align:center}
+.barra input[type=text]{min-width:170px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="hd"><img src="data:image/png;base64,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" alt="Planning"><div id="usuario"></div></header><div class="grad"></div>
+<div id="login" class="overlay"><div class="lbox">
+  <h2>Reclassificador Fiscal</h2><p class="sub">Entre com sua conta para continuar.</p>
+  <label for="lEmail">E-mail</label><input type="text" id="lEmail" autocomplete="username">
+  <label for="lSenha">Senha</label><input type="password" id="lSenha" autocomplete="current-password">
+  <div class="erro" id="lErro"></div>
+  <button class="btn cheio" id="lEntrar" type="button">Entrar</button>
+  <button class="btn sec" id="lCria" type="button">Ainda não tenho conta</button><p><a href="#" id="lSem">Continuar sem memória</a></p>
+  <p class="sub" id="loginMsg"></p>
+</div></div>
+<div class="modal" id="modal" hidden><div class="mbox"><div class="mtop"><h2 id="mTit">Memória</h2><button class="btn" id="mFecha" type="button">Fechar</button></div><div id="mCorpo"></div></div></div>
+<main>
+
+<section class="painel">
+  <h2>Identificação da empresa</h2><i></i>
+  <div class="campos">
+    <div><label for="razao">Razão social</label><input type="text" id="razao" placeholder="Nome da empresa"></div>
+    <div><label for="regime">Regime tributário</label>
+      <select id="regime"><option value="">Selecione…</option><option value="lr">Lucro Real</option><option value="lp">Lucro Presumido</option><option value="sn">Simples Nacional</option></select></div>
+    <div><label for="comp">Competência</label><input type="text" id="comp" placeholder="Ex.: Novembro de 2026"></div>
+  </div>
+</section>
+
+<section class="painel">
+  <h2>Entradas</h2><i></i>
+  <div class="drop" id="drop">
+    <h3>Relatório de entradas por item</h3>
+    <p>.xlsx, .xls ou .csv de qualquer sistema, com CFOP, NCM, descrição, valor e desconto por item. Células mescladas e quebras de linha são tratadas pela ferramenta.</p>
+    <button class="btn" id="btnArq" type="button">Selecionar arquivo</button>
+    <input type="file" id="arq" accept=".xlsx,.xls,.csv,.txt" hidden>
+    <span class="nome" id="nomeArq">Nenhum arquivo</span>
+    <div class="erro" id="erro"></div>
+  </div>
+</section>
+
+<section class="painel" id="pMap" hidden>
+  <h2>Colunas identificadas</h2><i></i>
+  <p class="sub" style="margin-top:-6px" id="infoMap"></p>
+  <div class="map" id="map"></div>
+  <button class="btn cheio" id="btnAnalisar" type="button">Analisar</button>
+</section>
+
+<section class="painel" id="pRes" hidden>
+  <h2>Resultado</h2><i></i>
+  <div class="resumo" id="resumo"></div>
+  <div class="barra">
+    <input type="text" id="busca" placeholder="Produto, NCM ou CFOP…"><input type="text" id="bForn" placeholder="Fornecedor…"><input type="text" id="bNf" placeholder="Nota (NF)…">
+    <select id="fSt"><option value="">Todos os status</option><option>CONFERE</option><option>RECLASSIFICAR</option><option>PENDENTE DE ANÁLISE</option><option>OBSERVAÇÕES</option></select>
+    <select id="fOg"><option value="">Todas as origens</option><option>memória</option><option>regra automática</option><option>sem regra</option></select>
+    <span class="esp"></span>
+    <button class="btn" id="btnXls" type="button">Baixar planilha (.xlsx)</button>
+  </div>
+  <div id="avisoAcao" class="okmsg" hidden></div>
+  <div id="painel" class="painel2" hidden>
+    <div class="pt"><b id="pCont"></b><button class="lk" id="pLimpar" type="button">Limpar seleção</button></div>
+    <div class="fg">
+      <div><label>Classificação</label><select id="pCat"><option value="">Selecione…</option><option>Combustível</option><option>Insumo</option><option>Peça/componente de veículo</option><option>Lubrificante</option><option>Uso e consumo</option><option>Entrada para conserto</option><option>Outras entradas</option><option>Energia elétrica</option></select></div>
+      <div><label>CFOP interno (1.xxx)</label><input type="text" id="pCi" maxlength="5"></div>
+      <div><label>CFOP interestadual (2.xxx)</label><input type="text" id="pCe" maxlength="5"></div>
+    </div>
+    <label class="ck"><input type="checkbox" id="pDep"> Depende da operação (o item continua pendente e a ferramenta pergunta a finalidade)</label>
+    <label>Justificativa (opcional)</label><textarea id="pJust" rows="2"></textarea>
+    <label class="ck" id="pMemW"><input type="checkbox" id="pMem" checked> <span id="pMemT"></span></label>
+    <div class="acoes"><button class="btn cheio" id="pAplicar" type="button">Aplicar correção</button><span class="sub" id="pMsg"></span></div>
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th><input type="checkbox" id="selTodos" title="Selecionar todos os itens do filtro"></th><th>Produto</th><th>NCM</th><th>CFOP original</th><th class="n">Ação</th><th class="n">CFOP recomendado</th><th class="n">Classificação</th><th class="n">ICMS</th><th class="n">PIS</th><th class="n">COFINS</th><th class="n">Status</th></tr></thead>
+    <tbody id="corpo"></tbody>
+  </table></div>
+  <div class="pag"><button class="btn" id="ant" type="button">‹</button><span id="pgInfo"></span><button class="btn" id="prox" type="button">›</button></div>
+  <p class="aviso">Análise preliminar baseada em NCM, descrição e CFOP. Clique em uma linha para ver a justificativa e a fundamentação. Todas as conclusões devem ser validadas pelo responsável fiscal. Os dados da planilha original são preservados na planilha baixada.</p>
+</section>
+
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const ncm8=v=>{let n=String(v==null?'':v).replace(/\D/g,'');return n.length>=5&&n.length<8?n.padStart(8,'0'):n;};
+const norm=s=>String(s==null?'':s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\s+/g,' ').toLowerCase().trim();
+const limpa=s=>String(s==null?'':s).replace(/\s+/g,' ').trim();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmtCfop=c=>c&&c.length===4?c[0]+'.'+c.slice(1):(c||'');
+const sem=s=>s.replace('Ã','A');
+
+/* ---------- leitura de arquivo ---------- */
+function parseCSV(txt){
+  const prim=txt.split(/\r?\n/)[0]||'';
+  const cnt=d=>(prim.match(new RegExp(d==='|'?'\\|':d,'g'))||[]).length;
+  const delim=[';','\t',',','|'].map(d=>[d,cnt(d)]).sort((a,b)=>b[1]-a[1])[0][0];
+  const rows=[];let row=[],cur='',q=false;
+  for(let i=0;i<txt.length;i++){
+    const ch=txt[i];
+    if(q){ if(ch==='"'){ if(txt[i+1]==='"'){cur+='"';i++;} else q=false; } else cur+=ch; }
+    else if(ch==='"') q=true;
+    else if(ch===delim){row.push(cur);cur='';}
+    else if(ch==='\n'||ch==='\r'){ if(ch==='\r'&&txt[i+1]==='\n')i++; row.push(cur);rows.push(row);row=[];cur=''; }
+    else cur+=ch;
+  }
+  if(cur!==''||row.length){row.push(cur);rows.push(row);}
+  return rows;
+}
+function decodeTxt(buf){
+  try{return new TextDecoder('utf-8',{fatal:true}).decode(buf).replace(/^﻿/,'');}
+  catch(e){return new TextDecoder('windows-1252').decode(buf);}
+}
+function abaParaMatriz(ws){
+  const aoa=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''});
+  if(ws['!ref']&&ws['!merges']){
+    const rg=XLSX.utils.decode_range(ws['!ref']);
+    ws['!merges'].forEach(m=>{
+      const v=(aoa[m.s.r-rg.s.r]||[])[m.s.c-rg.s.c];
+      if(v===undefined||v==='')return;
+      for(let r=m.s.r;r<=m.e.r;r++)for(let c=m.s.c;c<=m.e.c;c++){
+        const rr=r-rg.s.r,cc=c-rg.s.c;
+        if(!aoa[rr])aoa[rr]=[];
+        if(aoa[rr][cc]===undefined||aoa[rr][cc]==='')aoa[rr][cc]=v;
+      }
+    });
+  }
+  return aoa;
+}
+async function lerArquivo(f){
+  const buf=await f.arrayBuffer();
+  let m;
+  if(/\.(xlsx|xls|xlsm)$/i.test(f.name)){
+    if(!window.XLSX)throw new Error('A biblioteca de Excel não carregou (sem internet?). Salve a planilha como CSV e tente de novo.');
+    const wb=XLSX.read(buf,{type:'array'});
+    let melhor=null;
+    wb.SheetNames.forEach(n=>{const a=abaParaMatriz(wb.Sheets[n]);if(!melhor||a.length>melhor.length)melhor=a;});
+    m=melhor||[];
+  }else m=parseCSV(decodeTxt(buf));
+  return estruturar(m);
+}
+const KEYS=/ncm|cfop|descri|valor|produto|nota|cst|fornec|nome|qtd|quant|icms|pis|cofins/;
+function estruturar(m){
+  m=m.filter(r=>r&&r.some(c=>limpa(c)!==''));
+  if(!m.length)throw new Error('A planilha está vazia.');
+  let hi=0,best=-1;
+  for(let i=0;i<Math.min(30,m.length);i++){
+    const sc=m[i].filter(c=>typeof c==='string'&&KEYS.test(norm(c))).length;
+    if(sc>best){best=sc;hi=i;}
+  }
+  if(best<2)hi=0;
+  const larg=Math.max(...m.slice(hi).map(r=>r.length));
+  const vistos={};
+  const head=Array.from({length:larg},(_,i)=>{
+    let h=limpa(m[hi][i])||('Coluna '+(i+1));
+    vistos[h]=(vistos[h]||0)+1;return vistos[h]>1?h+' ('+vistos[h]+')':h;
+  });
+  const dados=m.slice(hi+1).map(r=>head.map((_,i)=>r[i]===undefined?'':(typeof r[i]==='string'?limpa(r[i]):r[i])));
+  return {head,dados};
+}
+
+/* ---------- mapeamento automático ---------- */
+const CAMPOS=[
+ {k:'desc',nome:'Descrição do produto',obrig:1,pad:[/^descr item$/,/^descr\.? ?(do )?produto$/,/^descricao (do )?(produto|item|mercadoria)/,/^produto$/,/descr.*prod/,/^descri/,/produto|mercadoria/],ex:/compl|unidade/},
+ {k:'ncm',nome:'NCM',obrig:1,pad:[/^(cod\.? )?ncm$/,/ncm/],ex:/cest/},
+ {k:'cfop',nome:'CFOP',obrig:1,pad:[/^cfop$/,/cfop/],ex:/^$/},
+ {k:'valor',nome:'Valor do item',pad:[/^valor (do )?item$/,/valor.*item/,/^vl\.? ?item/,/valor (total|prod)/,/^valor$/],ex:/desconto|abatimento|icms|ipi|pis|cofins|base|documento/},
+ {k:'desconto',nome:'Desconto',pad:[/^vl desc/,/desconto/],ex:/ipi/},
+ {k:'forn',nome:'Fornecedor',pad:[/^nome$/,/^nome part/,/razao|fornec|emit|particip/],ex:/cod|cnpj|cpf/},
+ {k:'nf',nome:'Nº da nota',pad:[/^num doc$/,/^(numero|n.?) ?(da )?(nota|nf)/,/^nota|^nf/,/numero/],ex:/chave|serie/},
+ {k:'cstIcms',nome:'CST ICMS',pad:[/^cst icms/,/^cst$/],ex:/^$/},
+ {k:'vIcms',nome:'Valor ICMS',pad:[/^valor icms$/,/^vl\.? ?icms$/,/^icms$/],ex:/^$/},
+ {k:'cstPis',nome:'CST PIS',pad:[/^cst pis/],ex:/^$/},
+ {k:'cstCof',nome:'CST COFINS',pad:[/^cst cofins/],ex:/^$/},
+ {k:'vPis',nome:'Valor PIS',pad:[/^valor pis$/,/^vl\.? ?pis$/],ex:/^$/},
+ {k:'vCof',nome:'Valor COFINS',pad:[/^valor cofins$/,/^vl\.? ?cofins$/],ex:/^$/},
+ {k:'dataComp',nome:'Competência (para preencher)',pad:[/^dataformatada$/,/^mes ?referencia$/,/compet/],ex:/^$/,oculto:1}
+];
+function autoMapa(head){
+  const usado=new Set(),mapa={};
+  CAMPOS.forEach(c=>{
+    for(const p of c.pad){
+      const i=head.findIndex((h,ix)=>!usado.has(ix)&&p.test(norm(h).replace(/_/g,' '))&&!(c.ex.source!=='^$'&&c.ex.test(norm(h).replace(/_/g,' '))));
+      if(i>=0){mapa[c.k]=i;usado.add(i);break;}
+    }
+  });
+  return mapa;
+}
+
+/* ---------- números ---------- */
+function num(v){
+  if(typeof v==='number')return v;
+  let s=String(v==null?'':v).replace(/[R$\s]/g,'');
+  if(s==='')return 0;
+  if(s.includes(',')&&s.includes('.'))s=s.replace(/\./g,'').replace(',','.');
+  else if(s.includes(','))s=s.replace(',','.');
+  else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+  const n=parseFloat(s);return isNaN(n)?0:n;
+}
+
+let MEM=new Map();
+/* ---------- regras ---------- */
+const LEG={
+ insumo:'Lei 10.637/2002, art. 3º, II e Lei 10.833/2003, art. 3º, II (insumos, inclusive combustíveis e lubrificantes); STJ, REsp 1.221.170/PR (Tema 779: essencialidade e relevância).',
+ icms:'LC 87/1996, art. 20 (direito ao crédito) e art. 33, I (crédito de uso e consumo somente a partir de 01/01/2033).',
+ lp:'Lei 9.718/1998 (regime cumulativo); Lei 10.637/2002, art. 8º e Lei 10.833/2003, art. 10 (permanência no cumulativo).',
+ sn:'LC 123/2006, art. 23 (o optante não se apropria nem transfere créditos dos tributos abrangidos pelo Simples Nacional).',
+ cfop:'Tabela de CFOP vigente (Convênio S/Nº, de 15/12/1970, e alterações).',
+ energia:'Lei 10.637/2002, art. 3º, III e Lei 10.833/2003, art. 3º, III (energia elétrica consumida nos estabelecimentos da pessoa jurídica); LC 87/1996, art. 33, II (crédito de ICMS na entrada de energia elétrica).'
+};
+const COMPRA=new Set(['101','102','111','113','116','118','120','121','122','124','126','128','401','403','406','407','551','556','653'].flatMap(x=>['1'+x,'2'+x]));
+const ST_SEMICMS_ORIG=new Set(['1403','2403','1401','2401','1407','2407']);
+const PECAS=['4011','4012','4013','842123','842129','842199','850710','850720','8708','8409','8511','8512','4009','4010','401693','871690'];
+const ESCR_NCM=['4802','9608','9609','8305','4820','4817'];
+const ESCR_DESC=/\b(CANETA|MARCA TEXTO|GRAMPO|GRAMPEADOR|CLIPS|PAPEL A4|TONER|PASTA|PRANCHETA|CORRETIVO|PILHA|CAFE|ACUCAR|COPO DESCARTAVEL|AGUA MINERAL|DETERGENTE|SABAO|PAPEL HIGIENICO|PAPEL TOALHA)\b/;
+const DIVERG=[
+ [/\b(CAMISA|CAMISETA|CALCA|JAQUETA|COLETE|UNIFORME|BERMUDA)\b/,['61','62'],'vestuário (capítulos 61/62)'],
+ [/\bBATERIA\b/,['8507'],'baterias (8507)'],
+ [/\bFILTRO\b/,['8421'],'filtros (8421)'],
+ [/\bPNEU\b/,['4011','4012'],'pneus (4011/4012)'],
+ [/\bCANETA\b/,['9608'],'canetas (9608)']
+];
+function icmsPorRegime(regime,base){
+  if(regime==='sn')return {s:'NÃO',t:'Optante pelo Simples Nacional não se apropria de créditos dos tributos abrangidos pelo regime.',leg:LEG.sn};
+  return base;
+}
+function fed(regime,lr){
+  if(regime==='lr')return {pis:{s:lr.s,t:lr.t},cof:{s:lr.s,t:lr.t},leg:lr.leg||''};
+  if(regime==='lp')return {pis:{s:'NÃO',t:'Lucro Presumido: PIS e COFINS no regime cumulativo, sem crédito próprio do não cumulativo.'},cof:{s:'NÃO',t:'Lucro Presumido: PIS e COFINS no regime cumulativo, sem crédito próprio do não cumulativo.'},leg:LEG.lp};
+  return {pis:{s:'NÃO',t:'Simples Nacional: PIS e COFINS recolhidos no regime unificado, sem apropriação de créditos.'},cof:{s:'NÃO',t:'Simples Nacional: PIS e COFINS recolhidos no regime unificado, sem apropriação de créditos.'},leg:LEG.sn};
+}
+function pendente(regime,just,obs){
+  const f=fed(regime,{s:'PENDENTE',t:'Informações insuficientes para concluir.'});
+  const i=icmsPorRegime(regime,{s:'PENDENTE',t:'Informações insuficientes para concluir.',leg:''});
+  return {st:'PENDENTE DE ANÁLISE',classe:'Pendente de análise',cfopRec:'',just,icms:i,pis:f.pis,cof:f.cof,leg:[i.leg,f.leg].filter(Boolean).join(' '),obs};
+}
+function operacaoEspecial(cf,r,regime){
+  const conserto=cf.slice(1)==='915';
+  const classe=conserto?'Entrada para conserto':'Outras entradas';
+  const vI=r.vIcms==null?0:num(r.vIcms),vP=num(r.vPis),vC=num(r.vCof);
+  const obs=[];
+  if(vI>0||vP>0||vC>0)obs.push('Verificar os valores de ICMS, PIS e COFINS informados nesta linha.');
+  const t=conserto?'Remessa recebida para conserto ou reparo: não há aquisição de mercadoria nem transferência de propriedade.':'Outras entradas (CFOP '+fmtCfop(cf)+'): operação sem ICMS e sem geração de crédito de PIS e COFINS.';
+  return {st:'CONFERE',classe,cfopRec:cf,
+    just:conserto?'CFOP '+fmtCfop(cf)+': entrada de remessa recebida para conserto ou reparo; CFOP original mantido.':'CFOP '+fmtCfop(cf)+': outras entradas; CFOP original mantido.',
+    icms:{s:'NÃO',t,leg:''},pis:{s:'NÃO',t},cof:{s:'NÃO',t},
+    leg:LEG.cfop+' Lei 10.637/2002, art. 3º e Lei 10.833/2003, art. 3º (hipóteses de crédito de PIS e COFINS).',obs};
+}
+function operacaoEnergia(cf,r,regime){
+  const vI=r.vIcms==null?null:num(r.vIcms),cstP=String(r.cstPis||'').trim(),obs=[];
+  const baseI=vI==null?{s:'PENDENTE',t:'Coluna de valor de ICMS não identificada na planilha.',leg:''}
+    :vI>0?{s:'CONDICIONAL',t:'Há ICMS destacado; o crédito de energia elétrica depende de o consumo resultar em prestação de serviço tributada (LC 87/1996, art. 33, II).',leg:LEG.energia}
+    :{s:'NÃO',t:'Sem valor de ICMS destacado na NF.',leg:LEG.energia};
+  const icms=icmsPorRegime(regime,baseI);
+  const f=fed(regime,{s:'SIM',t:'Energia elétrica consumida nos estabelecimentos da empresa tem hipótese própria de crédito.',leg:LEG.energia});
+  if(regime==='lr'&&['70','71','72','73','74','75','98','99'].includes(cstP))obs.push('CST de PIS/COFINS na origem é '+cstP+' (sem crédito): avaliar correção para CST 50.');
+  const ok=cf.slice(1)==='254';
+  if(!ok)obs.push('CFOP de energia diferente de 1.254/2.254 (estabelecimento prestador de serviço de transporte): confirmar o CFOP correto.');
+  else obs.push('Confirmar que 1.254/2.254 é o CFOP de energia aplicável ao estabelecimento.');
+  return {st:ok?'CONFERE':'PENDENTE DE ANÁLISE',classe:'Energia elétrica',cfopRec:ok?cf:'',origem:'regra automática',
+    just:ok?'CFOP '+fmtCfop(cf)+': entrada de energia elétrica; CFOP original mantido.':'Entrada de energia elétrica com CFOP '+fmtCfop(cf)+'; o CFOP aplicável precisa ser confirmado.',
+    icms,pis:f.pis,cof:f.cof,leg:[icms.leg,f.leg,LEG.cfop].filter(Boolean).join(' '),obs};
+}
+function analisar(r,regime){
+  const d=norm(r.desc).toUpperCase(),ncm=ncm8(r.ncm),cf=String(r.cfop||'').replace(/\D/g,'');
+  if(['1915','2915','1949','2949'].includes(cf))return operacaoEspecial(cf,r,regime);
+  if(/^[12]25[1-7]$/.test(cf))return operacaoEnergia(cf,r,regime);
+  if(ncm&&(cf[0]==='1'||cf[0]==='2')){const rm=MEM.get(chave(ncm,r.desc));if(rm)return daMemoria(rm,cf[0],cf,r,regime,[]);}
+  const falta=[];
+  if(!ncm)falta.push('NCM');if(!limpa(r.desc))falta.push('descrição');if(cf.length!==4)falta.push('CFOP');
+  if(falta.length)return pendente(regime,'Dados insuficientes na planilha.',['Falta informar: '+falta.join(', ')+'.']);
+  const dir=cf[0];
+  if(dir!=='1'&&dir!=='2')return pendente(regime,'O CFOP '+fmtCfop(cf)+' não é de entrada nacional (1.xxx ou 2.xxx); fora do escopo da reclassificação.',['Confirmar se a linha deveria constar no relatório de entradas.']);
+  if(!COMPRA.has(cf))return pendente(regime,'O CFOP original '+fmtCfop(cf)+' não é de aquisição comum de mercadoria; a natureza da operação precisa ser entendida antes de reclassificar.',['Falta: esclarecer a natureza da operação (e documentos relacionados, se houver).']);
+  const vIcms=r.vIcms==null?null:num(r.vIcms);
+  const cstP=String(r.cstPis||'').trim();
+  const obs=[];
+  if(ST_SEMICMS_ORIG.has(cf))obs.push('CFOP de origem indica mercadoria com ICMS-ST: verificar o tratamento da substituição tributária.');
+  const icmsDestacado=(vIcms==null)?{s:'PENDENTE',t:'Coluna de valor de ICMS não identificada na planilha.'}:null;
+  const fim=(o)=>{
+    o.st=(o.cfopRec&&o.cfopRec===cf)?'CONFERE':(o.cfopRec?'RECLASSIFICAR':o.st);
+    return o;
+  };
+  const credNaOrigem=(vIcms>0)||(['50','51','52','53','54','55','56'].includes(cstP)&&num(r.vPis)>0);
+  // divergência NCM x descrição
+  const cab=d.split(' ').slice(0,2).join(' ');
+  for(const [re,pref,lab] of DIVERG){
+    if(re.test(cab)&&!pref.some(p=>ncm.startsWith(p)))
+      return pendente(regime,'Divergência entre NCM ('+ncm+') e descrição: a descrição indica '+lab+'.',['Falta: confirmar o NCM correto no XML da NF-e e a finalidade do item.']);
+  }
+  // diesel
+  const ncmDiesel=ncm.startsWith('271019')&&/^(\d{6})(2\d)/.test(ncm)||ncm.startsWith('271020');
+  const descDiesel=/\bDIESEL\b/.test(d.split(' ').slice(0,3).join(' '))&&!/\b(FILTRO|ELEMENTO|TANQUE|BOMBA|BICO|CABO)\b/.test(d);
+  if(ncmDiesel||descDiesel){
+    if(!(ncmDiesel&&descDiesel))return pendente(regime,'Divergência entre NCM ('+ncm+') e descrição para óleo diesel.',['Falta: confirmar NCM e descrição no XML da NF-e.']);
+    const rec=dir+'653';
+    const icms=icmsPorRegime(regime,icmsDestacado||(vIcms>0?{s:'CONDICIONAL',t:'Há ICMS destacado; o crédito depende das regras do ICMS na atividade e na UF da empresa.',leg:LEG.icms}:{s:'NÃO',t:'Sem valor de ICMS destacado na NF (operação com ICMS retido ou diferido anteriormente); não há valor a creditar na nota.',leg:LEG.icms}));
+    const f=fed(regime,{s:'SIM',t:'Combustível consumido na prestação do serviço de transporte (insumo).',leg:LEG.insumo});
+    if(regime==='lr'&&['70','71','72','73','74','75','98','99'].includes(cstP))obs.push('CST de PIS/COFINS na origem é '+cstP+' (sem crédito): avaliar correção para CST 50.');
+    obs.push('Confirmar que o abastecimento é de veículo da frota usado na prestação do serviço.');
+    return fim({st:'',classe:'Combustível',cfopRec:rec,just:'Diesel é classificado como combustível: CFOP '+fmtCfop(rec)+' para operação '+(dir==='1'?'interna':'interestadual')+'.',icms,pis:f.pis,cof:f.cof,leg:[icms.leg,f.leg,LEG.cfop].filter(Boolean).join(' '),obs});
+  }
+  // ARLA 32
+  if(/\bARLA\b/.test(d)){
+    if(!ncm.startsWith('3102'))return pendente(regime,'Divergência: descrição de ARLA 32, mas NCM '+ncm+' fora do esperado (3102).',['Falta: confirmar NCM no XML da NF-e.']);
+    const rec=dir+'126';
+    const icms=icmsPorRegime(regime,icmsDestacado||(vIcms>0?{s:'CONDICIONAL',t:'Há ICMS destacado; o crédito depende das regras do ICMS na atividade e na UF da empresa.',leg:LEG.icms}:{s:'NÃO',t:'Sem valor de ICMS destacado na NF.',leg:LEG.icms}));
+    const f=fed(regime,{s:'SIM',t:'ARLA 32 é insumo necessário à operação dos veículos a diesel (essencialidade e relevância).',leg:LEG.insumo});
+    obs.push('Confirmar aplicação em veículos da frota.');
+    return fim({st:'',classe:'Insumo',cfopRec:rec,just:'ARLA 32 é classificada como insumo: CFOP '+fmtCfop(rec)+'.',icms,pis:f.pis,cof:f.cof,leg:[icms.leg,f.leg,LEG.cfop].filter(Boolean).join(' '),obs});
+  }
+  // lubrificantes
+  if(['27101931','27101932','27101938','27101939','3403'].some(p=>ncm.startsWith(p))){
+    const f=fed(regime,{s:'SIM',t:'Lubrificantes constam expressamente entre os insumos do art. 3º, II.',leg:LEG.insumo});
+    const icms=icmsPorRegime(regime,icmsDestacado||(vIcms>0?{s:'CONDICIONAL',t:'Há ICMS destacado; crédito depende das regras do ICMS na atividade e na UF.',leg:LEG.icms}:{s:'NÃO',t:'Sem valor de ICMS destacado na NF.',leg:LEG.icms}));
+    return fim({st:'',classe:'Lubrificante',cfopRec:dir+'126',just:'Lubrificante é classificado como insumo: CFOP '+fmtCfop(dir+'126')+'.',icms,pis:f.pis,cof:f.cof,leg:[icms.leg,f.leg,LEG.cfop].filter(Boolean).join(' '),obs});
+  }
+  // peças e componentes de veículo
+  if(PECAS.some(p=>ncm.startsWith(p))){
+    const rec=dir+'126';
+    const icms=icmsPorRegime(regime,icmsDestacado||(vIcms>0?{s:'CONDICIONAL',t:'Há ICMS destacado; o crédito depende do vínculo com veículo da prestação do serviço e das regras do ICMS na UF.',leg:LEG.icms}:{s:'NÃO',t:'Sem valor de ICMS destacado na NF.',leg:LEG.icms}));
+    const f=fed(regime,{s:'CONDICIONAL',t:'Crédito condicionado à aplicação em veículo ou equipamento usado na prestação do serviço.',leg:LEG.insumo});
+    obs.push('Falta: confirmar a aplicação em veículo da frota; sem esse vínculo, tratar como uso e consumo (CFOP '+dir+'.556).');
+    if(regime==='lr'&&['70','71','72','73','74','75','98','99'].includes(cstP))obs.push('CST de PIS/COFINS na origem é '+cstP+' (sem crédito): rever se o destino for a frota.');
+    return fim({st:'',classe:'Insumo — peça/componente de veículo (confirmar aplicação)',cfopRec:rec,just:'NCM '+ncm+' é de peça/componente de veículo, compatível com insumo da atividade. CFOP '+fmtCfop(rec)+' se aplicado na frota.',icms,pis:f.pis,cof:f.cof,leg:[icms.leg,f.leg,LEG.cfop].filter(Boolean).join(' '),obs});
+  }
+  // gás liquefeito de petróleo (GLP) para empilhadeira
+  if(ncm.startsWith('271119')&&/GAS LIQUEFEITO|\bGLP\b|ONU 1075/.test(d)){
+    const rec=dir+'556';
+    const icms=icmsPorRegime(regime,{s:'NÃO',t:'Material de uso e consumo: crédito de ICMS somente a partir de 01/01/2033.',leg:LEG.icms});
+    const f=fed(regime,{s:'NÃO',t:'Gás de empilhadeira tratado como uso e consumo, fora do conceito de insumo.',leg:LEG.insumo});
+    obs.push('Gás (GLP) tratado como de empilhadeira, conforme orientação da equipe fiscal. Se o uso for outro, reavaliar.');
+    if(credNaOrigem)obs.push('A origem apropriou crédito (CST/valores): possível crédito indevido a estornar.');
+    return fim({st:'',classe:'Uso e consumo',cfopRec:rec,just:'GLP para empilhadeira é classificado como uso e consumo: CFOP '+fmtCfop(rec)+'.',icms,pis:f.pis,cof:f.cof,leg:[icms.leg,f.leg,LEG.cfop].filter(Boolean).join(' '),obs});
+  }
+  // uso e consumo (escritório)
+  if(ESCR_NCM.some(p=>ncm.startsWith(p))||ESCR_DESC.test(d)){
+    const rec=dir+'556';
+    const icms=icmsPorRegime(regime,{s:'NÃO',t:'Material de uso e consumo: crédito de ICMS somente a partir de 01/01/2033.',leg:LEG.icms});
+    const f=fed(regime,{s:'NÃO',t:'Material de escritório/uso e consumo fora do conceito de insumo.',leg:LEG.insumo});
+    if(credNaOrigem)obs.push('A origem apropriou crédito (CST/valores): possível crédito indevido a estornar.');
+    return fim({st:'',classe:'Uso e consumo',cfopRec:rec,just:'Item de uso e consumo, sem relação direta com a prestação do serviço de transporte: CFOP '+fmtCfop(rec)+'.',icms,pis:f.pis,cof:f.cof,leg:[icms.leg,f.leg,LEG.cfop].filter(Boolean).join(' '),obs});
+  }
+  const o=pendente(regime,'Sem regra aplicável para este NCM/descrição; a finalidade do produto não pode ser presumida.',['Falta: informar a finalidade/aplicação do produto (frota, armazém, administrativo etc.).']);
+  o.st='OBSERVAÇÕES';o.classe='Sem classificação definida';return o;
+}
+
+/* ---------- memória (Supabase) ---------- */
+const SUPABASE_URL='https://tcchiiditkgluoondsfr.supabase.co';
+const SUPABASE_KEY='sb_publishable_zKv6czhVNR59UUacBENcQg_rBnoP05F'; // <<< COLE AQUI a chave "anon public" (ou "publishable") do projeto, entre as aspas. Nunca use a service_role.
+const CATS=['Combustível','Insumo','Peça/componente de veículo','Lubrificante','Uso e consumo','Entrada para conserto','Outras entradas','Energia elétrica'];
+const SUF={'Combustível':'653','Insumo':'126','Peça/componente de veículo':'126','Lubrificante':'126','Uso e consumo':'556','Entrada para conserto':'915','Outras entradas':'949','Energia elétrica':''};
+const DB={tok:null,refresh:null,exp:0,user:null,papel:null,ativo:false};
+const descN=s=>norm(s).toUpperCase();
+const chave=(ncm,desc)=>String(ncm).replace(/\D/g,'')+'|'+descN(desc);
+const ehVal=()=>DB.ativo&&DB.papel==='validador';
+const catDe=c=>/energia/i.test(c)?'Energia elétrica':/conserto/i.test(c)?'Entrada para conserto':/Outras entradas/i.test(c)?'Outras entradas':/Combust/.test(c)?'Combustível':/Lubrific/.test(c)?'Lubrificante':/Uso e consumo/.test(c)?'Uso e consumo':/pe[cç]a/i.test(c)?'Peça/componente de veículo':/^Insumo/.test(c)?'Insumo':'';
+
+const guarda=j=>{DB.tok=j.access_token;DB.refresh=j.refresh_token;DB.exp=Date.now()+Math.max(30,(j.expires_in||3600)-60)*1000;DB.user=j.user||DB.user;try{localStorage.setItem('rf_refresh',j.refresh_token);}catch(e){}};
+async function authReq(grant,body){
+  const r=await fetch(SUPABASE_URL+'/auth/v1/token?grant_type='+grant,{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok){
+    const m=j.error_description||j.msg||j.message||('Erro '+r.status);
+    throw new Error(/invalid login/i.test(m)?'E-mail ou senha incorretos.':/not confirmed/i.test(m)?'E-mail ainda não confirmado. Abra o e-mail de convite.':m);
+  }
+  guarda(j);
+}
+async function garanteToken(){
+  if(DB.tok&&Date.now()<DB.exp)return;
+  if(!DB.refresh)throw new Error('Sessão expirada. Entre novamente.');
+  await authReq('refresh_token',{refresh_token:DB.refresh});
+}
+async function api(path,opts={}){
+  await garanteToken();
+  const r=await fetch(SUPABASE_URL+path,{...opts,headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+DB.tok,'Content-Type':'application/json',...(opts.headers||{})}});
+  if(!r.ok){
+    let j={};try{j=await r.json();}catch(e){}
+    const det=j.message||j.msg||j.error_description||'';
+    const e=new Error(r.status===409?'Já existe uma regra para este NCM e descrição.':(r.status===401||r.status===403)?'Sem permissão para esta ação'+(det?' ('+det+')':' (código '+r.status+')')+'.':(det||('Erro '+r.status)));
+    e.status=r.status;throw e;
+  }
+  const ct=r.headers.get('content-type')||'';
+  return ct.includes('json')?r.json():null;
+}
+async function carregaRegras(){
+  const out=[];
+  for(let i=0;;i+=1000){
+    const p=await api('/rest/v1/reclass_regras?select=*&status=eq.validada&order=ncm',{headers:{Range:i+'-'+(i+999),'Range-Unit':'items'}});
+    out.push(...p);if(p.length<1000)break;
+  }
+  MEM=new Map(out.map(x=>[x.ncm+'|'+x.descricao_norm,x]));
+}
+async function iniciaSessao(){
+  const p=await api('/rest/v1/reclass_validadores?select=user_id&user_id=eq.'+DB.user.id);
+  DB.papel=p.length?'validador':'consulta';DB.ativo=true;
+  await carregaRegras();
+  $('#login').hidden=true;barra();
+}
+function abreSenha(){
+  $('#modal').hidden=false;$('#mTit').textContent='Trocar senha';
+  $('#mCorpo').innerHTML='<div style="max-width:360px"><label>Nova senha (mínimo 8 caracteres)</label><input type="password" id="sN1" autocomplete="new-password"><label>Repita a nova senha</label><input type="password" id="sN2" autocomplete="new-password"><div class="erro" id="sErr"></div><button class="btn cheio" id="sOk" type="button">Salvar nova senha</button></div>';
+  $('#sOk').onclick=async()=>{
+    const er=$('#sErr');er.style.display='none';
+    const a=$('#sN1').value,b2=$('#sN2').value;
+    if(a.length<8){er.textContent='A senha precisa ter pelo menos 8 caracteres.';er.style.display='block';return;}
+    if(a!==b2){er.textContent='As senhas não conferem.';er.style.display='block';return;}
+    try{
+      await garanteToken();
+      const r=await fetch(SUPABASE_URL+'/auth/v1/user',{method:'PUT',headers:{apikey:SUPABASE_KEY,Authorization:'Bearer '+DB.tok,'Content-Type':'application/json'},body:JSON.stringify({password:a})});
+      const j=await r.json().catch(()=>({}));
+      if(!r.ok)throw new Error(j.msg||j.message||j.error_description||('Erro '+r.status));
+      $('#mCorpo').innerHTML='<p>Senha alterada com sucesso.</p>';
+    }catch(e){er.textContent=e.message;er.style.display='block';}
+  };
+}
+function barra(){
+  const u=$('#usuario');
+  if(!DB.ativo){u.innerHTML='<span>Sem memória (modo offline)</span>';return;}
+  u.innerHTML=`<span>${esc(DB.user.email||'')} · ${DB.papel==='validador'?'Validador':'Consulta'} · <b>${MEM.size}</b> regras validadas</span><button class="lk" id="bMem" type="button">Memória</button><button class="lk" id="bSenha" type="button">Trocar senha</button><button class="lk" id="bSair" type="button">Sair</button>`;
+  $('#bMem').onclick=abreMemoria;
+  $('#bSenha').onclick=abreSenha;
+  $('#bSair').onclick=()=>{try{localStorage.removeItem('rf_refresh');}catch(e){}location.reload();};
+}
+$('#lEntrar').onclick=async()=>{
+  $('#lErro').style.display='none';
+  if(!SUPABASE_KEY){$('#lErro').textContent='A chave do Supabase não foi colocada no arquivo (linha SUPABASE_KEY).';$('#lErro').style.display='block';return;}
+  try{
+    await authReq('password',{email:$('#lEmail').value.trim(),password:$('#lSenha').value});
+    await iniciaSessao();
+  }catch(e){$('#lErro').textContent=e.message;$('#lErro').style.display='block';}
+};
+$('#lCria').onclick=async()=>{
+  const e=$('#lEmail').value.trim(),pw=$('#lSenha').value,er=$('#lErro');er.style.display='none';
+  const bad=m=>{er.textContent=m;er.style.display='block';};
+  if(!SUPABASE_KEY)return bad('A chave do Supabase não foi colocada no arquivo.');
+  if(!/@planning\.com\.br$/i.test(e))return bad('Use seu e-mail corporativo @planning.com.br.');
+  if(pw.length<6)return bad('Digite no campo Senha a senha que deseja criar (mínimo 6 caracteres).');
+  try{
+    const r=await fetch(SUPABASE_URL+'/auth/v1/signup',{method:'POST',headers:{apikey:SUPABASE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:e,password:pw})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok)return bad(j.msg||j.error_description||j.message||('Erro '+r.status));
+    if(j.access_token){guarda(j);await iniciaSessao();}
+    else $('#loginMsg').textContent='Conta criada. Se o sistema pedir, confirme pelo e-mail recebido e depois clique em Entrar.';
+  }catch(x){bad(x.message);}
+};
+$('#lSenha').addEventListener('keydown',e=>{if(e.key==='Enter')$('#lEntrar').click();});
+$('#lSem').onclick=e=>{e.preventDefault();$('#login').hidden=true;barra();};
+(async()=>{
+  if(!SUPABASE_KEY){$('#loginMsg').textContent='Atenção: a chave do Supabase ainda não foi colocada no arquivo. Você pode continuar sem memória.';return;}
+  let rf=null;try{rf=localStorage.getItem('rf_refresh');}catch(e){}
+  if(rf){try{DB.refresh=rf;await authReq('refresh_token',{refresh_token:rf});await iniciaSessao();}catch(e){DB.refresh=null;}}
+})();
+
+/* ---------- regra vinda da memória ---------- */
+function daMemoria(reg,dir,cf,r,regime,obsIn){
+  const cat=reg.classificacao,rec=dir==='1'?reg.cfop_interno:reg.cfop_interestadual;
+  const vIcms=r.vIcms==null?null:num(r.vIcms),cstP=String(r.cstPis||'').trim();
+  const obs=obsIn.slice();
+  const baseI=(cat==='Entrada para conserto'||cat==='Outras entradas')?{s:'NÃO',t:'Operação sem ICMS a creditar.',leg:''}
+    :cat==='Uso e consumo'?{s:'NÃO',t:'Material de uso e consumo: crédito de ICMS somente a partir de 01/01/2033.',leg:LEG.icms}
+    :vIcms==null?{s:'PENDENTE',t:'Coluna de valor de ICMS não identificada na planilha.',leg:''}
+    :vIcms>0?{s:'CONDICIONAL',t:'Há ICMS destacado; o crédito depende das regras do ICMS na atividade e na UF da empresa.',leg:LEG.icms}
+    :{s:'NÃO',t:'Sem valor de ICMS destacado na NF.',leg:LEG.icms};
+  const icms=icmsPorRegime(regime,baseI);
+  const lr={'Combustível':['SIM','Combustível consumido na prestação do serviço de transporte (insumo).'],'Insumo':['SIM','Insumo da atividade de transporte (essencialidade e relevância).'],'Lubrificante':['SIM','Lubrificantes constam expressamente entre os insumos do art. 3º, II.'],'Peça/componente de veículo':['CONDICIONAL','Crédito condicionado à aplicação em veículo ou equipamento usado na prestação do serviço.'],'Uso e consumo':['NÃO','Uso e consumo fora do conceito de insumo.'],'Entrada para conserto':['NÃO','Remessa para conserto: sem aquisição de mercadoria.'],'Outras entradas':['NÃO','Outras entradas: não geram crédito de PIS e COFINS.'],'Energia elétrica':['SIM','Energia elétrica consumida nos estabelecimentos da empresa tem hipótese própria de crédito.']}[cat]||['PENDENTE','Categoria desconhecida na regra.'];
+  const f=fed(regime,{s:lr[0],t:lr[1],leg:cat==='Energia elétrica'?LEG.energia:LEG.insumo});
+  if(reg.depende_operacao){
+    const p=pendente(regime,'A regra da memória depende da operação: confirme a finalidade do produto antes de aplicar.',[...obs,'Sugestão da regra: '+cat+(rec?', CFOP '+fmtCfop(rec):'')+'. '+(reg.justificativa||'')]);
+    p.classe=cat+' (depende da operação)';p.origem='memória';p.regra=reg;return p;
+  }
+  if(!rec){const p=pendente(regime,'A regra da memória não tem CFOP para esta direção (interno/interestadual).',obs);p.origem='memória';p.regra=reg;return p;}
+  if(regime==='lr'&&f.pis.s==='SIM'&&['70','71','72','73','74','75','98','99'].includes(cstP))obs.push('CST de PIS/COFINS na origem é '+cstP+' (sem crédito): avaliar correção para CST 50.');
+  if(cat==='Uso e consumo'&&((vIcms>0)||(['50','51','52','53','54','55','56'].includes(cstP)&&num(r.vPis)>0)))obs.push('A origem apropriou crédito (CST/valores): possível crédito indevido a estornar.');
+  if(cat==='Peça/componente de veículo')obs.push('Falta: confirmar a aplicação em veículo da frota; sem esse vínculo, tratar como uso e consumo (CFOP '+dir+'.556).');
+  return {st:rec===cf?'CONFERE':'RECLASSIFICAR',classe:cat,cfopRec:rec,just:reg.justificativa||('Regra validada da memória: '+cat+', CFOP '+fmtCfop(rec)+'.'),icms,pis:f.pis,cof:f.cof,leg:[reg.fundamentacao,icms.leg,f.leg].filter(Boolean).join(' '),obs,origem:'memória',regra:reg};
+}
+
+/* ---------- estado e interface ---------- */
+let TAB=null,MAPA={},RES=[],PAG=0,REGIME='',SEL=new Set(),OVR=new Map();const POR=100;
+const mostraErro=m=>{const e=$('#erro');e.textContent=m;e.style.display=m?'block':'none';};
+
+$('#btnArq').onclick=()=>$('#arq').click();
+$('#arq').onchange=e=>e.target.files[0]&&carregar(e.target.files[0]);
+const drop=$('#drop');
+['dragover','dragenter'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('sobre');}));
+['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('sobre');}));
+drop.addEventListener('drop',e=>e.dataTransfer.files[0]&&carregar(e.dataTransfer.files[0]));
+
+async function carregar(f){
+  mostraErro('');$('#pRes').hidden=true;
+  $('#nomeArq').textContent=f.name;
+  try{
+    TAB=await lerArquivo(f);
+    MAPA=autoMapa(TAB.head);
+    if(!$('#comp').value&&MAPA.dataComp!=null&&TAB.dados[0])$('#comp').value=String(TAB.dados[0][MAPA.dataComp]||'');
+    $('#nomeArq').textContent=f.name+' · '+TAB.dados.length+' linhas · '+TAB.head.length+' colunas';
+    desenhaMapa();$('#pMap').hidden=false;
+  }catch(err){TAB=null;$('#pMap').hidden=true;mostraErro(err.message);}
+}
+function desenhaMapa(){
+  const box=$('#map');box.innerHTML='';
+  CAMPOS.filter(c=>!c.oculto).forEach(c=>{
+    const w=document.createElement('div');
+    const opts='<option value="">— não usar —</option>'+TAB.head.map((h,i)=>`<option value="${i}" ${MAPA[c.k]===i?'selected':''}>${esc(h)}</option>`).join('');
+    w.innerHTML=`<label>${c.nome}${c.obrig?' <span class="obrig">*</span>':''}</label><select data-k="${c.k}">${opts}</select>`;
+    w.querySelector('select').onchange=e=>{MAPA[c.k]=e.target.value===''?undefined:+e.target.value;};
+    box.appendChild(w);
+  });
+  $('#infoMap').textContent='Conferi as colunas automaticamente. Ajuste se alguma estiver errada (* obrigatórias).';
+}
+function rodaAnalise(){
+  const g=(row,k)=>MAPA[k]==null?null:row[MAPA[k]];
+  RES=TAB.dados.map((row,i)=>{
+    const r={};['desc','ncm','cfop','valor','forn','nf','cstIcms','vIcms','cstPis','cstCof','vPis','vCof'].forEach(k=>r[k]=g(row,k));
+    const ov=OVR.get(i),cfd=String(r.cfop||'').replace(/\D/g,''),dr=cfd[0];
+    let a;
+    if(ov&&(dr==='1'||dr==='2')){a=daMemoria(ov,dr,cfd,r,REGIME,[]);a.origem='correção manual';}
+    else a=analisar(r,REGIME);
+    if(!a.origem)a.origem=a.cfopRec?'regra automática':'sem regra';
+    return {i,row,r,a};
+  });
+}
+$('#btnAnalisar').onclick=()=>{
+  mostraErro('');
+  const regime=$('#regime').value;
+  const falt=[];
+  if(!$('#razao').value.trim())falt.push('razão social');
+  if(!regime)falt.push('regime tributário');
+  if(!$('#comp').value.trim())falt.push('competência');
+  if(falt.length){mostraErro('Preencha antes de analisar: '+falt.join(', ')+'. A ferramenta não presume essas informações.');window.scrollTo({top:0,behavior:'smooth'});return;}
+  const ob=CAMPOS.filter(c=>c.obrig&&MAPA[c.k]==null).map(c=>c.nome);
+  if(ob.length){mostraErro('Indique as colunas obrigatórias: '+ob.join(', ')+'.');return;}
+  REGIME=regime;SEL=new Set();OVR=new Map();$('#avisoAcao').hidden=true;rodaAnalise();
+  PAG=0;desenhaRes();$('#pRes').hidden=false;$('#pRes').scrollIntoView({behavior:'smooth'});
+};
+const chip=s=>`<span class="c ${sem(s)}">${s}</span>`;
+const stCls=s=>s==='PENDENTE DE ANÁLISE'?'PEND':s==='OBSERVAÇÕES'?'OBS':s;
+function filtrados(){
+  const q=norm($('#busca').value),qf=norm($('#bForn').value),qn=norm($('#bNf').value),st=$('#fSt').value,og=$('#fOg').value;
+  return RES.filter(x=>(!st||x.a.st===st)&&(!og||x.a.origem===og)
+    &&(!q||norm([x.r.desc,x.r.ncm,x.r.cfop].join(' ')).includes(q))
+    &&(!qf||norm(x.r.forn||'').includes(qf))
+    &&(!qn||norm(x.r.nf==null?'':String(x.r.nf)).includes(qn)));
+}
+function atualizaSel(){
+  const n=SEL.size;
+  $('#painel').hidden=!n;
+  $('#pCont').textContent=n+(n===1?' item selecionado':' itens selecionados');
+  const f=filtrados();
+  $('#selTodos').checked=f.length>0&&f.every(x=>SEL.has(x.i));
+  const w=$('#pMemW');w.hidden=!DB.ativo;
+  $('#pMemT').textContent=ehVal()?'Salvar também na memória como regra validada (vale para toda a equipe)':'Propor também como regra sugerida (aguarda o validador)';
+}
+function preenchePainel(x){
+  const a=x.a,reg=a.regra||null;
+  const cat=reg?reg.classificacao:catDe(a.classe);
+  const suf=a.cfopRec?a.cfopRec.slice(1):(SUF[cat]||'');
+  $('#pCat').value=cat||'';
+  $('#pCi').value=reg?(reg.cfop_interno||''):(suf?'1'+suf:'');
+  $('#pCe').value=reg?(reg.cfop_interestadual||''):(suf?'2'+suf:'');
+  $('#pDep').checked=!!(reg&&reg.depende_operacao);
+  $('#pJust').value=reg&&reg.justificativa?reg.justificativa:(a.cfopRec?a.just:'');
+  $('#pMsg').textContent='';
+}
+function desenhaRes(){
+  const c={CONFERE:0,RECLASSIFICAR:0,'PENDENTE DE ANÁLISE':0,'OBSERVAÇÕES':0};RES.forEach(x=>c[x.a.st]=(c[x.a.st]||0)+1);
+  const nm=RES.filter(x=>x.a.origem==='memória').length,nc=RES.filter(x=>x.a.origem==='correção manual').length;
+  $('#resumo').innerHTML=`<span><b>${RES.length}</b> itens</span><span><b>${c.RECLASSIFICAR}</b> a reclassificar</span><span><b>${c.CONFERE}</b> conferem</span><span><b>${c['PENDENTE DE ANÁLISE']}</b> pendentes de análise</span><span><b>${c['OBSERVAÇÕES']}</b> com observações</span><span><b>${nm}</b> vieram da memória</span><span><b>${nc}</b> corrigidos manualmente</span>`;
+  const f=filtrados(),tot=Math.max(1,Math.ceil(f.length/POR));
+  if(PAG>=tot)PAG=tot-1;
+  const corpo=$('#corpo');corpo.innerHTML='';
+  f.slice(PAG*POR,PAG*POR+POR).forEach(x=>{
+    const a=x.a,r=x.r;
+    const tr=document.createElement('tr');tr.className='it';
+    const org=a.origem==='memória'?'<span class="og mem">memória</span>':a.origem==='correção manual'?'<span class="og mem">correção manual</span>':a.origem==='regra automática'?'<span class="og">regra automática</span>':'<span class="og">sem regra</span>';
+    tr.innerHTML=`<td class="ck1"><input type="checkbox" ${SEL.has(x.i)?'checked':''}></td><td><b>${esc(limpa(r.desc))}</b><div class="sub">${esc(limpa(r.forn||''))}${r.nf?' · NF '+esc(r.nf):''}</div></td><td>${esc(r.ncm||'')}</td><td>${esc(fmtCfop(String(r.cfop||'').replace(/\D/g,'')))}</td><td class="ac"><button class="ic" type="button" title="Alterar este item">✎</button></td><td class="rec">${a.cfopRec?fmtCfop(a.cfopRec):'—'}</td><td>${esc(a.classe)}<div>${org}</div></td><td>${chip(a.icms.s)}</td><td>${chip(a.pis.s)}</td><td>${chip(a.cof.s)}</td><td><span class="s ${stCls(a.st)}">${a.st}</span></td>`;
+    const dt=document.createElement('tr');dt.className='dt';dt.hidden=true;
+    dt.innerHTML=`<td colspan="11"><div class="dg"><div><h4>Justificativa da reclassificação</h4><p>${esc(a.just)}</p><h4>Fundamentação legal</h4><p>${esc(a.leg||'—')}</p></div><div><h4>Análise por tributo</h4><p><b>ICMS (${a.icms.s}):</b> ${esc(a.icms.t)}<br><b>PIS (${a.pis.s}):</b> ${esc(a.pis.t)}<br><b>COFINS (${a.cof.s}):</b> ${esc(a.cof.t)}</p><div class="cons"><h4>Observações e pendências</h4><ul>${(a.obs.length?a.obs:['Nenhuma.']).map(o=>'<li>'+esc(o)+'</li>').join('')}</ul></div></div></div></td>`;
+    tr.onclick=e=>{if(e.target.tagName==='INPUT'||e.target.tagName==='BUTTON')return;dt.hidden=!dt.hidden;};
+    const cb=tr.querySelector('input');
+    cb.onchange=()=>{cb.checked?SEL.add(x.i):SEL.delete(x.i);atualizaSel();};
+    tr.querySelector('.ic').onclick=()=>{SEL=new Set([x.i]);preenchePainel(x);desenhaRes();$('#painel').scrollIntoView({behavior:'smooth',block:'center'});};
+    corpo.appendChild(tr);corpo.appendChild(dt);
+  });
+  $('#pgInfo').textContent=f.length?`${PAG*POR+1}–${Math.min(f.length,PAG*POR+POR)} de ${f.length}`:'Nenhum item';
+  $('#ant').disabled=PAG===0;$('#prox').disabled=PAG>=tot-1;
+  atualizaSel();
+}
+$('#selTodos').onchange=e=>{
+  const f=filtrados();
+  f.forEach(x=>e.target.checked?SEL.add(x.i):SEL.delete(x.i));
+  desenhaRes();
+};
+$('#pLimpar').onclick=()=>{SEL=new Set();desenhaRes();};
+$('#pCat').onchange=()=>{const s=SUF[$('#pCat').value];if(s&&!$('#pCi').value&&!$('#pCe').value){$('#pCi').value='1'+s;$('#pCe').value='2'+s;}};
+$('#pAplicar').onclick=async()=>{
+  const msg=$('#pMsg');msg.textContent='';
+  const cat=$('#pCat').value,ci=$('#pCi').value.replace(/\D/g,''),ce=$('#pCe').value.replace(/\D/g,'');
+  if(!cat){msg.textContent='Escolha a classificação.';return;}
+  if(!/^1\d{3}$/.test(ci)||!/^2\d{3}$/.test(ce)){msg.textContent='CFOP interno deve começar com 1 e o interestadual com 2 (4 dígitos).';return;}
+  const itens=RES.filter(x=>SEL.has(x.i));
+  if(!itens.length)return;
+  const salvaMem=$('#pMem').checked&&DB.ativo;
+  if(salvaMem&&ehVal()&&!confirm('Salvar na memória como regra VALIDADA? Ela passa a valer para toda a equipe.'))return;
+  const base={classificacao:cat,cfop_interno:ci,cfop_interestadual:ce,depende_operacao:$('#pDep').checked,justificativa:$('#pJust').value.trim()||null,fundamentacao:LEG.cfop};
+  itens.forEach(x=>OVR.set(x.i,{...base,status:'validada'}));
+  let aviso='Correção aplicada a '+itens.length+(itens.length===1?' item.':' itens.');
+  if(salvaMem){
+    const mapa=new Map();let semNcm=0;
+    itens.forEach(x=>{
+      const ncm=ncm8(x.r.ncm);
+      if(ncm.length!==8){semNcm++;return;}
+      const dn=descN(x.r.desc);
+      mapa.set(ncm+'|'+dn,{ncm,descricao_norm:dn,descricao_exemplo:limpa(x.r.desc),...base,status:ehVal()?'validada':'sugerida',...(ehVal()?{validado_por:DB.user.id,validado_em:new Date().toISOString()}:{})});
+    });
+    if(mapa.size){
+      try{
+        await api('/rest/v1/reclass_regras?on_conflict=ncm,descricao_norm',{method:'POST',headers:{Prefer:(ehVal()?'resolution=merge-duplicates':'resolution=ignore-duplicates')+',return=minimal'},body:JSON.stringify([...mapa.values()])});
+        aviso+=' '+mapa.size+(ehVal()?' regra(s) salva(s) na memória como validada(s).':' regra(s) proposta(s) como sugerida(s); valem depois que o validador aprovar.');
+        if(ehVal()){await carregaRegras();barra();}
+      }catch(e){aviso+=' Não foi possível salvar na memória: '+e.message;}
+    }
+    if(semNcm)aviso+=' '+semNcm+' item(ns) sem NCM de 8 dígitos ficaram fora da memória.';
+  }
+  SEL=new Set();rodaAnalise();desenhaRes();
+  const av=$('#avisoAcao');av.textContent=aviso;av.hidden=false;
+};
+$('#busca').oninput=()=>{PAG=0;desenhaRes();};
+$('#bForn').oninput=()=>{PAG=0;desenhaRes();};
+$('#bNf').oninput=()=>{PAG=0;desenhaRes();};
+$('#fSt').onchange=()=>{PAG=0;desenhaRes();};
+$('#fOg').onchange=()=>{PAG=0;desenhaRes();};
+$('#ant').onclick=()=>{PAG--;desenhaRes();};
+$('#prox').onclick=()=>{PAG++;desenhaRes();};
+
+/* ---------- tela da memória ---------- */
+async function abreMemoria(){
+  const m=$('#modal');m.hidden=false;$('#mTit').textContent='Memória de regras';
+  const corpo=$('#mCorpo');corpo.innerHTML='<p class="sub">Carregando…</p>';
+  let lista=[];
+  try{
+    for(let i=0;i<5000;i+=1000){
+      const p=await api('/rest/v1/reclass_regras?select=*&order=status.desc,ncm',{headers:{Range:i+'-'+(i+999),'Range-Unit':'items'}});
+      lista.push(...p);if(p.length<1000)break;
+    }
+  }catch(e){corpo.innerHTML='<div class="erro" style="display:block">'+esc(e.message)+'</div>';return;}
+  const desenha=()=>{
+    const q=norm($('#mBusca').value),st=$('#mSt').value;
+    const v=lista.filter(x=>(!st||x.status===st)&&(!q||norm(x.descricao_exemplo+' '+x.ncm).includes(q)));
+    $('#mLista').innerHTML=`<table><thead><tr><th>Produto</th><th>NCM</th><th>Classificação</th><th>CFOP int./inter.</th><th>Operação</th><th>Status</th>${ehVal()?'<th></th>':''}</tr></thead><tbody>${v.map(x=>`<tr><td>${esc(x.descricao_exemplo||x.descricao_norm)}</td><td>${x.ncm}</td><td>${esc(x.classificacao)}</td><td>${fmtCfop(x.cfop_interno||'')} / ${fmtCfop(x.cfop_interestadual||'')}</td><td>${x.depende_operacao?'depende':'—'}</td><td><span class="s ${x.status==='validada'?'CONFERE':'PEND'}">${x.status.toUpperCase()}</span></td>${ehVal()?`<td class="nw">${x.status==='sugerida'?`<button class="lk" data-a="val" data-id="${x.id}">Validar</button> `:''}<button class="lk" data-a="del" data-id="${x.id}">Excluir</button></td>`:''}</tr>`).join('')||'<tr><td colspan="7">Nenhuma regra.</td></tr>'}</tbody></table>`;
+    $('#mLista').querySelectorAll('button[data-a]').forEach(b=>b.onclick=async()=>{
+      const id=b.dataset.id;
+      try{
+        if(b.dataset.a==='val')await api('/rest/v1/reclass_regras?id=eq.'+id,{method:'PATCH',headers:{Prefer:'return=minimal'},body:JSON.stringify({status:'validada',validado_por:DB.user.id,validado_em:new Date().toISOString()})});
+        else{if(!confirm('Excluir esta regra da memória?'))return;await api('/rest/v1/reclass_regras?id=eq.'+id,{method:'DELETE',headers:{Prefer:'return=minimal'}});}
+        lista=lista.filter(x=>x.id!==id||b.dataset.a==='val');
+        if(b.dataset.a==='val'){const x=lista.find(y=>y.id===id);if(x)x.status='validada';}
+        await carregaRegras();barra();desenha();
+      }catch(e){alert(e.message);}
+    });
+  };
+  corpo.innerHTML=`<div class="barra"><input type="text" id="mBusca" placeholder="Buscar produto ou NCM…"><select id="mSt"><option value="">Todas</option><option value="sugerida">Sugeridas</option><option value="validada">Validadas</option></select><span class="sub">${lista.filter(x=>x.status==='sugerida').length} sugerida(s) aguardando validação</span></div><div class="tw" id="mLista"></div>`;
+  $('#mBusca').oninput=desenha;$('#mSt').onchange=desenha;desenha();
+}
+$('#mFecha').onclick=()=>{$('#modal').hidden=true;};
+
+$('#btnXls').onclick=()=>{
+  const regimeTxt={lr:'Lucro Real',lp:'Lucro Presumido',sn:'Simples Nacional'}[$('#regime').value];
+  const novas=['Classificação fiscal sugerida','CFOP recomendado','Justificativa da reclassificação','Análise do ICMS','Análise do PIS','Análise da COFINS','Fundamentação legal','Status da análise','Observações e pendências','Origem da classificação'];
+  const aoa=[TAB.head.concat(novas)].concat(RES.map(x=>x.row.concat([x.a.classe,fmtCfop(x.a.cfopRec),x.a.just,x.a.icms.s+' — '+x.a.icms.t,x.a.pis.s+' — '+x.a.pis.t,x.a.cof.s+' — '+x.a.cof.t,x.a.leg,x.a.st,x.a.obs.join(' | '),x.a.origem])));
+  const id=[['Razão social',$('#razao').value],['Regime tributário',regimeTxt],['Competência',$('#comp').value],['Observação','Análise preliminar, a validar pelo responsável fiscal.']];
+  if(window.XLSX){
+    const wb=XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),'Análise');
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(id),'Identificação');
+    XLSX.writeFile(wb,'reclassificacao_'+(norm($('#razao').value).replace(/[^a-z0-9]+/g,'_')||'empresa')+'.xlsx');
+  }else{
+    const csv='﻿'+aoa.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download='reclassificacao.csv';a.click();
+  }
+};
+</script>
+</body>
+</html>
