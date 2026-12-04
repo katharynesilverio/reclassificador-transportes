@@ -1,0 +1,1749 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planning · Validador de Reclassificações</title>
+<meta name="description" content="Validação gerencial das reclassificações de entradas para liberação do ICMS: confere CFOP, NCM, descrição e destino com regras versionadas e aponta o que precisa de verificação.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Identidade visual Planning (Brand Book v1.0): Poppins (Bold títulos, Medium subtítulos, Light texto),
+   verde #0AE18C, verde escuro #00BF63, ciano #14C8FA, preto, branco, cinza #F2F2F2, verde suave #C9F7E2, vermelho #FF3131 (só indicador negativo).
+   Estrutura "sanduíche": abre e fecha no escuro, conteúdo no claro. Verde é destaque, nunca fundo cheio. */
+:root{
+  --verde:#0AE18C; --verde-esc:#00BF63; --ciano:#14C8FA; --preto:#000; --branco:#fff;
+  --cinza:#F2F2F2; --verde-suave:#C9F7E2; --vermelho:#FF3131;
+  --ink:#111; --ink2:#5a5a5a; --line:#e3e3e3; --line2:#c8c8c8;
+  /* tons escurecidos só para texto pequeno sobre fundo claro (contraste AA) */
+  --verde-txt:#007a43; --ciano-txt:#0a6f8f; --verm-txt:#c41818;
+  --r:12px; --focus:#000;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--branco);color:var(--ink);font:300 15px/1.6 "Poppins","Montserrat","Open Sans",system-ui,sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+h1,h2,h3,h4{font-family:inherit;font-weight:700;line-height:1.2;margin:0;letter-spacing:-.015em}
+h2{font-size:1.3rem;margin-bottom:18px;padding-bottom:12px;position:relative}
+h2::after{content:"";position:absolute;left:0;bottom:0;width:54px;height:3px;border-radius:3px;background:var(--verde)}
+h3{font-size:1.02rem;font-weight:600;margin:20px 0 8px}
+h4{font-size:.86rem;font-weight:600}
+p{margin:0 0 8px}
+strong,b{font-weight:600}
+a{color:var(--verde-txt)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+.top :focus-visible,.foot :focus-visible{outline-color:var(--verde)}
+
+/* ---- abertura escura ---- */
+.top{background:var(--preto);color:var(--branco);position:relative;overflow:hidden}
+.top::before{content:"";position:absolute;right:-8%;top:-30%;width:62%;height:160%;background:radial-gradient(ellipse at center,rgba(10,225,140,.34) 0%,rgba(10,225,140,.10) 38%,rgba(0,0,0,0) 68%);pointer-events:none}
+.top .wrap{position:relative}
+.top-in{display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:22px;padding-bottom:6px}
+.brand{display:flex;align-items:center}
+.brand img{display:block;height:38px;width:auto}
+.ctx{display:flex;gap:12px;flex-wrap:wrap}
+.ctx label{display:flex;flex-direction:column;font-size:.72rem;gap:3px;color:#c9c9c9;font-weight:400}
+.ctx input,.ctx select{background:#ffffff12;color:#fff;border:1px solid #ffffff40;border-radius:8px;padding:7px 10px;font:inherit;font-size:.86rem;min-width:150px}
+.ctx input::placeholder{color:#ffffff80}
+.ctx select option{color:#111}
+.hero{padding:46px 0 52px;max-width:760px}
+.hero h1{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:700;letter-spacing:-.025em;line-height:1.12;color:#fff}
+.hero p{color:#d6d6d6;margin-top:16px;max-width:62ch;font-size:.95rem}
+.hero .tag-line{margin-top:20px;font-size:.88rem;color:var(--verde)}
+.hero .tag-line b{font-weight:700}
+.rule{height:5px;background:linear-gradient(90deg,var(--verde),var(--ciano))}
+
+/* ---- fluxo ---- */
+.flow{list-style:none;counter-reset:st;display:flex;flex-wrap:wrap;gap:8px 0;padding:0;margin:26px 0 4px;font-size:.8rem}
+.flow li{counter-increment:st;display:flex;align-items:center;color:var(--ink2);padding:7px 14px;border:1px solid var(--line2);background:var(--branco);font-weight:400}
+.flow li::before{content:counter(st);width:21px;height:21px;border-radius:50%;background:var(--cinza);color:var(--ink);display:inline-grid;place-items:center;font-size:.7rem;font-weight:600;margin-right:8px}
+.flow li:first-child{border-radius:99px 0 0 99px}.flow li:last-child{border-radius:0 99px 99px 0}
+.flow li+li{margin-left:-1px}
+.flow li.now{background:var(--verde);border-color:var(--verde);color:#000;font-weight:600}
+.flow li.now::before{background:#000;color:var(--verde)}
+.flow small{font-weight:400;margin-left:4px}
+
+/* ---- painéis ---- */
+.panel{background:var(--branco);border:1px solid var(--line);border-radius:var(--r);padding:22px;margin:18px 0}
+.drops{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.drop{border:2px dashed var(--line2);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:8px;align-items:flex-start;background:var(--cinza);transition:border-color .15s,background .15s}
+.drop.over{border-color:var(--verde-esc);background:var(--verde-suave)}
+.drop strong{font-weight:600}
+.drop span{color:var(--ink2);font-size:.86rem}
+.drop small{font-weight:300;color:var(--ink2)}
+.drop-state{font-style:normal;font-size:.84rem;color:var(--ink2)}
+.drop-state.ok{color:var(--verde-txt);font-weight:600}
+
+.btn{font:inherit;font-weight:500;font-size:.86rem;padding:9px 16px;border-radius:99px;border:1.5px solid #000;background:var(--branco);color:#000;cursor:pointer}
+.btn:hover{background:var(--cinza)}
+.btn.primary{background:var(--verde);border-color:var(--verde);color:#000;font-weight:600}
+.btn.primary:hover{background:var(--verde-esc);border-color:var(--verde-esc)}
+.btn.ghost{border-color:var(--line2);color:var(--ink2)}
+.btn.small{padding:5px 12px;font-size:.78rem}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.actions{margin-top:16px}
+.spacer{flex:1}
+.note{color:var(--ink2);font-size:.86rem;min-height:1.2em;margin-top:12px}
+.note.err{color:var(--verm-txt);font-weight:600}
+.hint{color:var(--ink2);font-size:.78rem;font-weight:300}
+
+.cad{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.cad summary{cursor:pointer;font-weight:600}
+.cad-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+fieldset{border:1px solid var(--line);border-radius:var(--r);padding:10px 14px 12px;margin:0;background:var(--cinza)}
+fieldset.wide{grid-column:1/-1}
+legend{font-weight:600;font-size:.86rem;padding:0 6px;background:var(--cinza);border-radius:6px}
+fieldset label{display:block;font-size:.84rem;margin:6px 0}
+fieldset input[type=text],fieldset input[type=number],fieldset textarea,.filters input,.filters select,.evform input,.evform select,.evform textarea{
+  width:100%;font:inherit;font-weight:400;padding:7px 10px;border:1px solid var(--line2);border-radius:8px;background:var(--branco);color:var(--ink)}
+.radio{display:flex !important;gap:8px;align-items:center}
+
+/* ---- painel de números ---- */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.kpi{border-radius:var(--r);padding:14px 16px;background:var(--cinza);border-left:5px solid #000}
+.kpi b{display:block;font-weight:700;font-size:1.5rem;line-height:1.25;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi span{font-size:.8rem;color:var(--ink2);font-weight:400}
+.kpi.k-conc{border-left-color:var(--verde-esc)} .kpi.k-menor{border-left-color:var(--ciano)}
+.kpi.k-maior{border-left-color:var(--vermelho)} .kpi.k-sem{border-left-color:#000} .kpi.k-tot{border-left-color:var(--verde)}
+.bar{display:flex;height:14px;border-radius:99px;overflow:hidden;margin:18px 0 10px;background:var(--cinza)}
+.bar i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.8rem;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.c-conc{background:var(--verde-esc)} .c-rev{background:var(--verde)} .c-menor{background:var(--ciano)} .c-maior{background:var(--vermelho)} .c-sem{background:#8d8d8d}
+
+.gate{border-radius:var(--r);padding:14px 16px;margin-bottom:16px;border:1px solid var(--line);border-left:6px solid #000}
+.gate.go{border-left-color:var(--verde-esc);background:var(--verde-suave)}
+.gate.hold{border-left-color:var(--vermelho);background:#ffe3e3}
+.gate strong{font-weight:600}
+.gate ul{margin:6px 0 0;padding-left:18px;font-size:.84rem}
+
+/* ---- abas ---- */
+.tabs{display:flex;gap:2px;flex-wrap:wrap;margin-top:22px;border-bottom:2px solid var(--line)}
+.tabs button{font:inherit;font-weight:500;font-size:.86rem;background:none;border:0;padding:11px 14px;cursor:pointer;color:var(--ink2);border-bottom:3px solid transparent;margin-bottom:-2px}
+.tabs button:hover{color:#000}
+.tabs button[aria-selected=true]{color:#000;font-weight:600;border-bottom-color:var(--verde)}
+.tab{margin-top:0;border-top-left-radius:0;border-top-right-radius:0}
+
+.filters{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-bottom:14px}
+.filters label{font-size:.76rem;color:var(--ink2);display:flex;flex-direction:column;gap:3px;min-width:150px;font-weight:400}
+.filters .grow{flex:1;min-width:220px}
+.count{font-size:.84rem;color:var(--ink2);margin-left:auto}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r)}
+table{border-collapse:collapse;width:100%;font-size:.82rem;font-weight:400}
+th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#000;color:#fff;font-weight:500;position:sticky;top:0;white-space:nowrap;font-size:.74rem}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tbody tr.main{cursor:pointer}
+tbody tr.main:hover{background:var(--cinza)}
+tr.det td{background:var(--cinza);padding:16px 18px}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.72rem;font-weight:600;white-space:nowrap}
+.t-conc{background:var(--verde-suave);color:var(--verde-txt)}
+.t-menor{background:#d3f3fd;color:var(--ciano-txt)}
+.t-maior{background:#ffe0e0;color:var(--verm-txt)}
+.t-sem{background:#e9e9e9;color:#222}
+.t-amostra{background:var(--cinza);color:var(--ink2);border:1px solid var(--line2)}
+.v-cred{color:var(--verde-txt);font-weight:600} .v-no{color:var(--ink2)} .v-rev{color:#000;font-weight:600}
+.desc{max-width:340px}
+.sub{display:block;color:var(--ink2);font-size:.74rem;font-weight:300}
+.pager{display:flex;gap:12px;align-items:center;justify-content:center;margin-top:14px;font-size:.84rem;color:var(--ink2)}
+
+.detgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.detgrid ul{margin:0;padding-left:18px;font-size:.82rem}
+.evform{display:grid;gap:8px}
+.evform label{font-size:.76rem;color:var(--ink2)}
+.alert{border-left:4px solid var(--vermelho);background:#ffe3e3;padding:7px 11px;border-radius:6px;margin:6px 0;font-size:.8rem}
+.alert.soft{border-left-color:var(--ciano);background:#d9f4fd}
+.base{font-size:.76rem;color:var(--ink2)}
+
+.status-box{border:1px solid var(--line);border-left:6px solid #000;border-radius:var(--r);padding:12px 16px;margin-bottom:12px}
+.status-box.ok{border-left-color:var(--verde-esc);background:var(--verde-suave)}
+.status-box.stop{border-left-color:var(--vermelho);background:#ffe3e3}
+.status-box.warn{border-left-color:var(--ciano);background:#e3f7fd}
+.checks{width:100%;font-size:.84rem}
+.checks td{padding:6px 8px}
+
+/* caixa de considerações (verde suave) */
+.consid{background:var(--verde-suave);border-radius:var(--r);padding:14px 18px;margin:0 0 16px}
+.consid>i:first-child{display:block;font-weight:400;margin-bottom:4px;color:#0b3d28}
+.consid p,.consid ul{font-size:.82rem;color:#0b3d28;margin:0 0 4px}
+.consid ul{padding-left:18px}
+
+.limits ul{margin:0;padding-left:20px;color:var(--ink2);font-size:.86rem}
+.parecer pre{white-space:pre-wrap;font:inherit;font-size:.84rem;background:var(--cinza);border-radius:var(--r);padding:16px}
+.empty{padding:24px;text-align:center;color:var(--ink2)}
+.mapgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px 14px;margin-top:10px}
+.mapgrid label{font-size:.78rem;color:var(--ink2);display:flex;flex-direction:column;gap:3px;font-weight:400}
+.mapgrid select,#mapping input,#mapping select{font:inherit;font-weight:400;padding:7px 10px;border:1px solid var(--line2);border-radius:8px;background:var(--branco);color:var(--ink)}
+.mapgrid label.an{border-left:3px solid var(--verde);padding-left:8px}
+#mapping .row label{font-size:.78rem;color:var(--ink2);display:flex;flex-direction:column;gap:3px}
+
+/* ---- encerramento escuro ---- */
+.foot{background:var(--preto);color:#bdbdbd;margin-top:40px;padding:26px 0;font-size:.8rem}
+.foot .wrap{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.foot b{color:var(--verde);font-weight:700}
+.foot img{height:26px;width:auto;display:block}
+
+@media (max-width:720px){
+  .top-in{align-items:flex-start}
+  .ctx input,.ctx select{min-width:110px}
+  .desc{max-width:200px}
+  .hero{padding:30px 0 36px}
+}
+#printTrilha,#printCab,#printLivro,#printRevCfop{display:none}
+.livro-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.livro{width:100%;border-collapse:collapse}
+.livro th,.livro td{padding:6px 10px;text-align:left}
+.livro .r{text-align:right;white-space:nowrap}
+.livro tr.tot td{font-weight:700;border-top:2px solid #000}
+@media(max-width:820px){.livro-cols{grid-template-columns:1fr}}
+@media print{
+  .top,.rule,.flow,#entradas,#secReconc,.tabs,.tab,#secPainel~.panel:not(.parecer),.limits~*,.actions,.pager,.foot{display:none !important}
+  body{background:#fff;color:#000}
+  .panel{border:0}
+  #secResultados>#printTrilha,#secResultados>#printCab,#secResultados>#printLivro,#secResultados>#printRevCfop{display:block !important}
+  #printRevCfop table{width:100%;font-size:10px}
+  #printRevCfop tr{break-inside:avoid}
+  #printLivro table,#printTrilha table{page-break-inside:auto}
+  #printLivro .livro-cols{display:block}
+  #printLivro .livro{margin-bottom:12px}
+  #printTrilha .tablewrap{overflow:visible}
+  #printTrilha table{width:100%;font-size:10px}
+  #printTrilha thead{display:table-header-group}
+  #printTrilha tr{break-inside:avoid}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="top-in">
+      <div class="brand"><img src="data:image/png;base64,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" alt="Planning" width="166" height="38"></div>
+      <div class="ctx">
+        <label>Cliente <input id="cliente" type="text" placeholder="Nome da transportadora"></label>
+        <label>Competência <input id="competencia" type="text" placeholder="2026-10" maxlength="7"></label>
+        <label>UF do cliente <input id="ufCliente" type="text" maxlength="2" placeholder="SP" style="width:56px;text-transform:uppercase"></label>
+        <label>Responsável <input id="responsavel" type="text" placeholder="Seu nome"></label>
+        <label>Regras
+          <select id="versaoRegras"></select>
+        </label>
+      </div>
+    </div>
+    <div class="hero">
+      <h1>Realize a validação gerencial das reclassificações para liberação do ICMS</h1>
+      <p>Suba o relatório de entradas. A ferramenta aplica as regras item a item, analisando CFOP, NCM, descrição e destino, e indica o que está verificado e o que precisa de revisão.</p>
+      <p>A página não altera as reclassificações feitas no sistema: só recomenda. Tudo roda no navegador e nenhum arquivo é enviado ao servidor.</p>
+      <p>Concluída a análise, a ferramenta pode sugerir, em caráter orientativo, alterações nas reclassificações e monta um relatório indicando se o ICMS pode ser liberado para o fechamento.</p>
+      <p class="tag-line">Building your company's future. <b>Today.</b></p>
+    </div>
+  </div>
+  <div class="rule"></div>
+</header>
+
+<main class="wrap">
+
+  <ol class="flow" aria-label="Fluxo do fechamento">
+    <li>Entrada das notas</li>
+    <li>Reclassificação</li>
+    <li class="now" aria-current="step">Validação <small>(esta página)</small></li>
+    <li>Liberação do ICMS</li>
+  </ol>
+
+
+  <!-- 1. Entradas -->
+  <section class="panel" id="entradas">
+    <h2>Entradas</h2>
+    <div class="drops">
+      <div class="drop" id="dropAnalista" tabindex="0" role="button" aria-label="Selecionar relatório de entradas">
+        <strong>Relatório de entradas por item</strong>
+        <span>.xlsx, .xls ou .csv de qualquer sistema, com CFOP, NCM, descrição, valor e desconto por item. Células mescladas e quebras de linha são tratadas pela ferramenta.</span>
+        <button type="button" class="btn" data-pick="fileAnalista">Selecionar arquivo</button>
+        <input id="fileAnalista" type="file" accept=".xlsx,.xls,.csv" hidden>
+        <em class="drop-state" id="stAnalista">Nenhum arquivo</em>
+      </div>
+    </div>
+
+    <details class="cad" id="mapWrap" hidden>
+      <summary>Mapeamento de colunas <span class="hint">confira o que foi reconhecido</span></summary>
+      <div id="mapping"></div>
+    </details>
+
+    <details class="cad" id="cadastros">
+      <summary>Cadastros de apoio <span class="hint">crédito por natureza, política de ativação, ICMS creditado, frota, tabela-mestre</span></summary>
+      <div class="cad-grid">
+        <fieldset class="wide">
+          <legend>Crédito de ICMS por natureza (CFOPs que podem gerar crédito)</legend>
+          <div class="mapgrid" id="polNatureza"></div>
+          <p class="hint">Padrão vem do pacote de regras. Aqui o responsável pode definir se uma natureza credita ou não, sem editar a regra. Só os CFOPs 1.126/2.126 e 1.653/2.653 geram crédito; energia fica em revisão. Serviço tributado pelo ISSQN (CFOP 1.933 e 2.933) não credita ICMS e não tem NCM.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Política de ativação</legend>
+          <label>Valor unitário que pede evidência (R$) <input id="polValor" type="number" min="0" step="100" value="5000"></label>
+          <label>Vida útil mínima para imobilizar (meses) <input id="polVida" type="number" min="1" step="1" value="12"></label>
+          <label>Amostra das concordâncias (%) <input id="polAmostra" type="number" min="0" max="100" step="1" value="5"></label>
+        </fieldset>
+        <fieldset>
+          <legend>ICMS creditado no sistema (opcional)</legend>
+          <label>ICMS creditado (R$) <input id="declarado" type="text" inputmode="decimal" placeholder="Opcional. Ex.: 13213,36"></label>
+          <p class="hint">Use o total de ICMS creditado na escrituração do sistema. Se informado, o total dos itens precisa bater. Se não bater, a análise para.</p>
+        </fieldset>
+        <fieldset class="wide">
+          <legend>Frota (placa; tipo)</legend>
+          <textarea id="frota" rows="4" placeholder="ABC1D23;caminhao&#10;EFG4H56;passeio"></textarea>
+          <p class="hint">Uma placa por linha. Tipos: caminhao, carreta, passeio, equipamento. Placa de passeio tira o crédito de ICMS.</p>
+        </fieldset>
+        <fieldset class="wide">
+          <legend>Tabela-mestre de fornecedor e NCM</legend>
+          <div class="row">
+            <button type="button" class="btn" data-pick="fileMestre">Importar CSV</button>
+            <button type="button" class="btn ghost" id="btnMestreExport">Exportar CSV</button>
+            <input id="fileMestre" type="file" accept=".csv,.txt" hidden>
+            <span class="hint" id="mestreInfo">Nenhuma regra na tabela.</span>
+          </div>
+          <p class="hint">Formato: tipo (cnpj ou ncm); chave; credito (sim ou nao); nota; aprovado por; data. Decide uma vez e vale para todos os meses.</p>
+        </fieldset>
+      </div>
+    </details>
+
+    <div class="row actions">
+      <button type="button" class="btn primary" id="btnAnalisar" disabled>Analisar</button>
+      <button type="button" class="btn ghost" id="btnDemo">Carregar exemplo</button>
+      <button type="button" class="btn ghost" id="btnNova">Nova apuração</button>
+      <span class="spacer"></span>
+      <button type="button" class="btn ghost" id="btnSalvar">Exportar sessão (JSON)</button>
+      <button type="button" class="btn ghost" data-pick="fileSessao">Importar sessão</button>
+      <input id="fileSessao" type="file" accept=".json" hidden>
+    </div>
+    <p class="note" id="msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- 2. Reconciliação -->
+  <section class="panel" id="secReconc" hidden>
+    <h2>Reconciliação antes de analisar</h2>
+    <div id="reconc"></div>
+  </section>
+
+  <!-- 3. Painel -->
+  <section id="secResultados" hidden>
+    <div class="panel parecer" id="printCab"></div>
+    <div class="panel" id="secPainel">
+      <h2>Painel</h2>
+      <div id="gate"></div>
+      <div class="kpis" id="kpis"></div>
+      <div class="bar" id="barGrupos" aria-hidden="true"></div>
+      <div class="legend" id="legendGrupos"></div>
+      <p class="note" id="metaRun"></p>
+    </div>
+
+    <nav class="tabs" role="tablist" aria-label="Seções do resultado">
+      <button role="tab" aria-selected="true" data-tab="tItens">Itens por prioridade</button>
+      <button role="tab" aria-selected="false" data-tab="tPend">Pendências por fornecedor</button>
+      <button role="tab" aria-selected="false" data-tab="tParecer">Parecer e auditoria</button>
+    </nav>
+
+    <div class="panel tab" id="tItens">
+      <div class="filters">
+        <label>Resultado
+          <select id="fGrupo">
+            <option value="todos">Todos os itens</option>
+            <option value="semDecisao">Verificar (sem decisão possível)</option>
+            <option value="maior">Crédito a maior (risco de glosa)</option>
+            <option value="menor">Revisar CFOP (possível insumo)</option>
+            <option value="amostra">Amostra das concordâncias</option>
+          </select>
+        </label>
+        <label>Natureza <select id="fNatureza"><option value="">Todos</option></select></label>
+        <label>Situação <select id="fSit">
+          <option value="">Todas</option><option value="sem">Sem decisão</option><option value="aprovado">Revisão aprovada</option><option value="reprovado">Crédito reprovado</option></select></label>
+        <label class="grow">Buscar <input id="fBusca" type="search" placeholder="Fornecedor, descrição, NCM, documento"></label>
+        <div class="count" id="fCount"></div>
+      </div>
+      <div class="tablewrap">
+        <table id="tabela">
+          <thead><tr>
+            <th>Prioridade</th><th>Resultado</th><th>Documento</th><th>Item</th><th class="num">Valor contábil</th>
+            <th>CST atual</th><th>Ferramenta</th><th class="num">ICMS em jogo</th><th>Decisão humana</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div class="pager"><button class="btn ghost" id="pgPrev">Anterior</button><span id="pgInfo"></span><button class="btn ghost" id="pgNext">Próxima</button></div>
+    </div>
+    <div class="panel tab" id="tPend" hidden></div>
+    <div class="panel tab" id="tParecer" hidden></div>
+    <div class="panel parecer" id="printRevCfop"></div>
+    <div class="panel parecer" id="printLivro"></div>
+    <div class="panel parecer" id="printTrilha"></div>
+
+    <div class="panel">
+      <h2>Saídas</h2>
+      <div class="row actions">
+        <button type="button" class="btn primary" id="btnXlsx">Baixar planilha item a item (.xlsx)</button>
+        <button type="button" class="btn" id="btnCsv">Exportar CSV</button>
+        <button type="button" class="btn" id="btnParecer">Imprimir parecer</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel limits">
+    <h2>Limites desta ferramenta</h2>
+    <div class="consid"><i>Nossas considerações:</i>
+    <ul>
+      <li>Apoia a decisão e não substitui o contador ou o tributarista responsável pela empresa.</li>
+      <li>A legislação está em transição para o IBS e a CBS. Confirme a vigência das normas na data da análise, inclusive o RICMS do estado do cliente.</li>
+      <li>O pacote de regras de ICMS está em rascunho e precisa ser aprovado pelo responsável antes de uso em produção.</li>
+      <li>Um relatório de entradas de produtos não traz frete, pedágio, seguro, serviços nem depreciação. Esses itens precisam de análise própria.</li>
+      <li>Sem a placa vinda do controle de abastecimento e das ordens de serviço, a regra "frota" é presunção. Com ela, vira prova.</li>
+      <li>Corrija no sistema o que foi recomendado antes de liberar o ICMS. Se a EFD ICMS/IPI do período já foi transmitida, a correção vira retificação.</li>
+    </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot"><div class="wrap"><span>Relatório de apoio · uso interno · os dados ficam neste navegador</span><span>Building your company's future. <b>Today.</b></span></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" crossorigin="anonymous"></script>
+<script>window.EXEMPLO={"v":1,"cliente":"Transportadora Exemplo (fictícia)","competencia":"2026-10","regras":"0.2.0","items":[{"id":1,"doc":"1001","data":"2026-10-02","cfop":"1126","fornecedor":"Pneus Fictícios SA","cnpj":"22.222.222/0001-22","uf":"SP","ncm":"4011.20.90","descricao":"Pneu 295/80R22.5 liso","qtd":4,"vunit":1850,"vtotal":7400,"desconto":0,"cstAtual":"00","baseIcms":7400,"aliqIcms":12,"icms":888,"icmsCredito":888,"chave":"","placa":"","analista":null},{"id":2,"doc":"1002","data":"2026-10-02","cfop":"1126","fornecedor":"Auto Peças Modelo Ltda","cnpj":"11.111.111/0001-11","uf":"SP","ncm":"6813.81.00","descricao":"Pastilha de freio eixo traseiro","qtd":8,"vunit":210,"vtotal":1680,"desconto":0,"cstAtual":"20","baseIcms":1680,"aliqIcms":12,"icms":201.6,"icmsCredito":201.6,"chave":"","placa":"","analista":null},{"id":3,"doc":"1003","data":"2026-10-03","cfop":"1126","fornecedor":"Auto Peças Modelo Ltda","cnpj":"11.111.111/0001-11","uf":"SP","ncm":"8421.23.00","descricao":"Filtro de óleo lubrificante","qtd":10,"vunit":65,"vtotal":650,"desconto":0,"cstAtual":"00","baseIcms":650,"aliqIcms":12,"icms":78,"icmsCredito":0,"chave":"","placa":"","analista":null},{"id":4,"doc":"1004","data":"2026-10-03","cfop":"2126","fornecedor":"Auto Peças Modelo Ltda","cnpj":"11.111.111/0001-11","uf":"SP","ncm":"8708.30.90","descricao":"Lona de freio","qtd":6,"vunit":180,"vtotal":1080,"desconto":0,"cstAtual":"00","baseIcms":1080,"aliqIcms":7,"icms":75.6,"icmsCredito":75.6,"chave":"","placa":"","analista":null},{"id":5,"doc":"1005","data":"2026-10-04","cfop":"1556","fornecedor":"Papelaria Modelo Ltda","cnpj":"77.777.777/0001-77","uf":"SP","ncm":"4818.20.00","descricao":"Papel toalha interfolhado","qtd":20,"vunit":38,"vtotal":760,"desconto":0,"cstAtual":"00","baseIcms":760,"aliqIcms":12,"icms":91.2,"icmsCredito":91.2,"chave":"","placa":"","analista":null},{"id":6,"doc":"1006","data":"2026-10-04","cfop":"1556","fornecedor":"Papelaria Modelo Ltda","cnpj":"77.777.777/0001-77","uf":"SP","ncm":"6203.42.00","descricao":"Uniforme operacional","qtd":30,"vunit":95,"vtotal":2850,"desconto":0,"cstAtual":"40","baseIcms":0,"aliqIcms":0,"icms":0,"icmsCredito":0,"chave":"","placa":"","analista":null},{"id":7,"doc":"1007","data":"2026-10-05","cfop":"1556","fornecedor":"Distribuidora Exemplo Ltda","cnpj":"33.333.333/0001-33","uf":"SP","ncm":"9403.20.00","descricao":"Armário de aço para vestiário","qtd":1,"vunit":6200,"vtotal":6200,"desconto":0,"cstAtual":"00","baseIcms":6200,"aliqIcms":12,"icms":744,"icmsCredito":744,"chave":"","placa":"","analista":null},{"id":8,"doc":"1008","data":"2026-10-05","cfop":"1551","fornecedor":"Distribuidora Exemplo Ltda","cnpj":"33.333.333/0001-33","uf":"SP","ncm":"8427.10.19","descricao":"Empilhadeira elétrica 2t","qtd":1,"vunit":85000,"vtotal":85000,"desconto":0,"cstAtual":"00","baseIcms":85000,"aliqIcms":12,"icms":10200,"icmsCredito":10200,"chave":"","placa":"","analista":null},{"id":9,"doc":"1009","data":"2026-10-06","cfop":"1653","fornecedor":"Combustíveis Demo Ltda","cnpj":"55.555.555/0001-55","uf":"SP","ncm":"2710.19.21","descricao":"Óleo diesel S10","qtd":2000.5,"vunit":5.9,"vtotal":11802.95,"desconto":0,"cstAtual":"60","baseIcms":11802.95,"aliqIcms":0,"icms":0,"icmsCredito":0,"chave":"","placa":"","analista":null},{"id":10,"doc":"1010","data":"2026-10-06","cfop":"1252","fornecedor":"Energia Fictícia SA","cnpj":"66.666.666/0001-66","uf":"SP","ncm":"","descricao":"Energia elétrica consumo","qtd":1500,"vunit":0.82,"vtotal":1230,"desconto":0,"cstAtual":"00","baseIcms":1230,"aliqIcms":12,"icms":147.6,"icmsCredito":147.6,"chave":"","placa":"","analista":null},{"id":11,"doc":"1011","data":"2026-10-06","cfop":"1252","fornecedor":"Energia Fictícia SA","cnpj":"66.666.666/0001-66","uf":"SP","ncm":"","descricao":"Energia elétrica consumo","qtd":1500,"vunit":0.82,"vtotal":1230,"desconto":0,"cstAtual":"00","baseIcms":1230,"aliqIcms":12,"icms":147.6,"icmsCredito":147.6,"chave":"","placa":"","analista":null},{"id":12,"doc":"1012","data":"2026-10-07","cfop":"1933","fornecedor":"Serviços Teste Ltda","cnpj":"44.444.444/0001-44","uf":"SP","ncm":"","descricao":"Serviço de manutenção de sistema de rastreamento","qtd":1,"vunit":1200,"vtotal":1200,"desconto":0,"cstAtual":"","baseIcms":1200,"aliqIcms":0,"icms":0,"icmsCredito":0,"chave":"","placa":"","analista":null},{"id":13,"doc":"1013","data":"2026-10-07","cfop":"2933","fornecedor":"Serviços Teste Ltda","cnpj":"44.444.444/0001-44","uf":"SP","ncm":"","descricao":"Serviço de borracharia com troca de pneus","qtd":1,"vunit":950,"vtotal":950,"desconto":0,"cstAtual":"00","baseIcms":950,"aliqIcms":12,"icms":114,"icmsCredito":114,"chave":"","placa":"","analista":null},{"id":14,"doc":"1014","data":"2026-10-08","cfop":"1905","fornecedor":"Distribuidora Exemplo Ltda","cnpj":"33.333.333/0001-33","uf":"SP","ncm":"3926.90.90","descricao":"Bonificação de materiais","qtd":5,"vunit":40,"vtotal":200,"desconto":0,"cstAtual":"40","baseIcms":0,"aliqIcms":0,"icms":0,"icmsCredito":0,"chave":"","placa":"","analista":null},{"id":15,"doc":"1015","data":"2026-10-08","cfop":"1126","fornecedor":"Auto Peças Modelo Ltda","cnpj":"11.111.111/0001-11","uf":"SP","ncm":"8708.30.90","descricao":"Cilindro mestre de freio","qtd":2,"vunit":540,"vtotal":1080,"desconto":0,"cstAtual":"60","baseIcms":1080,"aliqIcms":0,"icms":0,"icmsCredito":0,"chave":"","placa":"","analista":null},{"id":16,"doc":"1016","data":"2026-10-09","cfop":"1126","fornecedor":"Auto Peças Modelo Ltda","cnpj":"11.111.111/0001-11","uf":"SP","ncm":"0","descricao":"Peça sem NCM informada","qtd":3,"vunit":120,"vtotal":360,"desconto":0,"cstAtual":"00","baseIcms":360,"aliqIcms":12,"icms":43.2,"icmsCredito":43.2,"chave":"","placa":"","analista":null},{"id":17,"doc":"1017","data":"2026-10-09","cfop":"1126","fornecedor":"Auto Peças Modelo Ltda","cnpj":"11.111.111/0001-11","uf":"SP","ncm":"8708.40.10","descricao":"Caixa de mudança remanufaturada","qtd":1,"vunit":14000,"vtotal":14000,"desconto":0,"cstAtual":"00","baseIcms":14000,"aliqIcms":12,"icms":1680,"icmsCredito":1680,"chave":"","placa":"","analista":null},{"id":18,"doc":"1018","data":"2026-10-10","cfop":"1126","fornecedor":"Distribuidora Exemplo Ltda","cnpj":"33.333.333/0001-33","uf":"SP","ncm":"8544.49.00","descricao":"Cabo elétrico","qtd":2.5,"vunit":48,"vtotal":120,"desconto":0,"cstAtual":"00","baseIcms":120,"aliqIcms":12,"icms":14.4,"icmsCredito":14.4,"chave":"","placa":"","analista":null},{"id":19,"doc":"1002","data":"2026-10-02","cfop":"1126","fornecedor":"Auto Peças Modelo Ltda","cnpj":"11.111.111/0001-11","uf":"SP","ncm":"6813.81.00","descricao":"Pastilha de freio eixo traseiro","qtd":8,"vunit":210,"vtotal":1680,"desconto":0,"cstAtual":"20","baseIcms":1680,"aliqIcms":12,"icms":201.6,"icmsCredito":201.6,"chave":"","placa":"","analista":null},{"id":20,"doc":"1019","data":"2026-10-10","cfop":"1126","fornecedor":"Auto Peças Modelo Ltda","cnpj":"11.111.111/0001-11","uf":"SP","ncm":"8708.99.90","descricao":"Amortecedor dianteiro","qtd":4,"vunit":390,"vtotal":1560,"desconto":0,"cstAtual":"","baseIcms":1560,"aliqIcms":12,"icms":187.2,"icmsCredito":187.2,"chave":"","placa":"","analista":null},{"id":21,"doc":"1020","data":"2026-10-11","cfop":"1126","fornecedor":"Pneus Fictícios SA","cnpj":"22.222.222/0001-22","uf":"SP","ncm":"4011.20.90","descricao":"Pneu 275/80R22.5 tração","qtd":6,"vunit":1790,"vtotal":10740,"desconto":0,"cstAtual":"00","baseIcms":10740,"aliqIcms":12,"icms":1288.8,"icmsCredito":1288.8,"chave":"","placa":"","analista":null},{"id":22,"doc":"1021","data":"2026-10-11","cfop":"1126","fornecedor":"Auto Peças Modelo Ltda","cnpj":"11.111.111/0001-11","uf":"SP","ncm":"8708.30.90","descricao":"Disco de freio","qtd":4,"vunit":455,"vtotal":1820,"desconto":0,"cstAtual":"00","baseIcms":1820,"aliqIcms":12,"icms":221.9,"icmsCredito":221.9,"chave":"","placa":"","analista":null},{"id":23,"doc":"1022","data":"2026-10-12","cfop":"1126","fornecedor":"Auto Peças Modelo Ltda","cnpj":"11.111.111/0001-11","uf":"SP","ncm":"8421.23.00","descricao":"Filtro de combustível","qtd":12,"vunit":72,"vtotal":864,"desconto":0,"cstAtual":"00","baseIcms":864,"aliqIcms":12,"icms":103.68,"icmsCredito":103.68,"chave":"","placa":"","analista":null},{"id":24,"doc":"1023","data":"2026-10-12","cfop":"1126","fornecedor":"Auto Peças Modelo Ltda","cnpj":"11.111.111/0001-11","uf":"SP","ncm":"8511.40.00","descricao":"Motor de partida","qtd":1,"vunit":2100,"vtotal":2100,"desconto":0,"cstAtual":"00","baseIcms":2100,"aliqIcms":12,"icms":252,"icmsCredito":252,"chave":"","placa":"","analista":null},{"id":25,"doc":"1024","data":"2026-10-13","cfop":"1556","fornecedor":"Papelaria Modelo Ltda","cnpj":"77.777.777/0001-77","uf":"SP","ncm":"3402.90.00","descricao":"Detergente industrial","qtd":24,"vunit":18,"vtotal":432,"desconto":0,"cstAtual":"40","baseIcms":0,"aliqIcms":0,"icms":0,"icmsCredito":0,"chave":"","placa":"","analista":null},{"id":26,"doc":"1025","data":"2026-10-13","cfop":"1556","fornecedor":"Papelaria Modelo Ltda","cnpj":"77.777.777/0001-77","uf":"SP","ncm":"3926.20.00","descricao":"Luvas de proteção","qtd":50,"vunit":6.5,"vtotal":325,"desconto":0,"cstAtual":"00","baseIcms":325,"aliqIcms":12,"icms":39,"icmsCredito":0,"chave":"","placa":"","analista":null},{"id":27,"doc":"1026","data":"2026-10-16","cfop":"1126","fornecedor":"Auto Peças Modelo Ltda","cnpj":"11.111.111/0001-11","uf":"SP","ncm":"8708.80.00","descricao":"Bucha de suspensão","qtd":12,"vunit":34,"vtotal":408,"desconto":0,"cstAtual":"20","baseIcms":408,"aliqIcms":12,"icms":48.96,"icmsCredito":48.96,"chave":"","placa":"","analista":null},{"id":28,"doc":"1027","data":"2026-10-16","cfop":"1126","fornecedor":"Auto Peças Modelo Ltda","cnpj":"11.111.111/0001-11","uf":"SP","ncm":"8409.99.90","descricao":"Junta do cabeçote","qtd":2,"vunit":265,"vtotal":530,"desconto":0,"cstAtual":"00","baseIcms":530,"aliqIcms":12,"icms":63.6,"icmsCredito":0,"chave":"","placa":"","analista":null},{"id":29,"doc":"1028","data":"2026-10-17","cfop":"1908","fornecedor":"Distribuidora Exemplo Ltda","cnpj":"33.333.333/0001-33","uf":"SP","ncm":"8479.89.99","descricao":"Remessa para conserto","qtd":1,"vunit":780,"vtotal":780,"desconto":0,"cstAtual":"41","baseIcms":0,"aliqIcms":0,"icms":0,"icmsCredito":0,"chave":"","placa":"","analista":null},{"id":30,"doc":"1029","data":"2026-10-17","cfop":"1126","fornecedor":"Pneus Fictícios SA","cnpj":"22.222.222/0001-22","uf":"SP","ncm":"4011.20.90","descricao":"Pneu 295/80R22.5 direcional","qtd":2,"vunit":1900,"vtotal":3800,"desconto":0,"cstAtual":"00","baseIcms":3800,"aliqIcms":12,"icms":456,"icmsCredito":456,"chave":"","placa":"","analista":null},{"id":31,"doc":"1030","data":"2026-10-18","cfop":"1407","fornecedor":"Papelaria Modelo Ltda","cnpj":"77.777.777/0001-77","uf":"SP","ncm":"3405.10.00","descricao":"Cera automotiva","qtd":10,"vunit":29,"vtotal":290,"desconto":0,"cstAtual":"00","baseIcms":290,"aliqIcms":12,"icms":34.8,"icmsCredito":0,"chave":"","placa":"","analista":null},{"id":32,"doc":"1031","data":"2026-10-28","cfop":"1556","fornecedor":"Auto Peças Modelo Ltda","cnpj":"11.111.111/0001-11","uf":"SP","ncm":"8421.31.00","descricao":"Filtro de ar do motor","qtd":4,"vunit":85,"vtotal":340,"desconto":0,"cstAtual":"00","baseIcms":340,"aliqIcms":12,"icms":40.8,"icmsCredito":0,"chave":"","placa":"","analista":null},{"id":33,"doc":"1032","data":"2026-10-29","cfop":"1126","fornecedor":"Papelaria Modelo Ltda","cnpj":"77.777.777/0001-77","uf":"SP","ncm":"3402.90.00","descricao":"Detergente industrial","qtd":10,"vunit":22,"vtotal":220,"desconto":0,"cstAtual":"00","baseIcms":220,"aliqIcms":12,"icms":26.4,"icmsCredito":0,"chave":"","placa":"","analista":null}],"evid":{},"decisions":{},"master":[],"cadastros":{"politica":{},"frota":"","polValor":"5000","polVida":"12","polAmostra":"5","declarado":""}};</script>
+<script>
+/*
+ * Pacote de regras de ICMS · v0.2.0 · APROVADA
+ * Status: aprovada por Katharyne em 2026-11-18. As regras são de caráter geral (LC 87/96) e precisam ser
+ * conferidas com o RICMS do estado de cada cliente antes de uso em produção.
+ * REGRA DE OURO: depois de aprovado e publicado, este arquivo nunca é editado.
+ * Mudou uma regra? Crie rules/vX.Y.Z.js (cópia + alteração), registre em rules/index.js e preencha "changelog".
+ *
+ * O que a ferramenta confere: transportadora não aproveita crédito de ICMS em uso e consumo. Só os CFOPs 1.126/2.126 e
+ * 1.653/2.653 podem gerar crédito (energia fica em revisão). O CST da nota não é avaliado.
+ * Exceção: CFOP 1.604 (CIAP) tem crédito em SP; fora de SP fica em revisão.
+ * Em CFOP sem crédito, qualquer ICMS creditado, peça de veículo ou combustível vira erro com pedido de verificação.
+ */
+(function (root, factory) {
+  var pack = factory();
+  if (typeof module === 'object' && module.exports) module.exports = pack;
+  if (root) { root.RULE_PACKS = root.RULE_PACKS || {}; root.RULE_PACKS[pack.version] = pack; }
+})(typeof window !== 'undefined' ? window : null, function () {
+  var cf = {};
+  function put(nat, lista) { lista.forEach(function (c) { cf[c] = nat; }); }
+  put('insumoPrestacao', ['1126', '2126']);
+  put('usoConsumo', ['1556', '2556', '1407', '2407']);
+  put('ativo', ['1551', '2551', '1406', '2406']);
+  put('combustivel', ['1653', '2653']);
+  put('energia', ['1251', '1252', '1253', '1254', '1255', '1256', '1257', '2251', '2252', '2253', '2254', '2255', '2256', '2257']);
+  put('servicoISS', ['1933', '2933']);
+  put('transporte', ['1351', '1352', '1353', '1354', '1355', '1356', '2351', '2352', '2353', '2354', '2355', '2356']);
+  put('semCredito', ['1905', '2905', '1908', '2908', '1909', '2909', '1910', '2910', '1915', '2915', '1916', '2916']);
+  put('ciap', ['1604']);
+
+  return {
+    version: '0.2.0',
+    date: '2026-11-13',
+    status: 'aprovada',
+    aprovadoPor: 'Katharyne',
+    aprovadoEm: '2026-11-18',
+    owner: 'Katharyne',
+    changelog: 'v0.2.0: CFOP 1.604 (CIAP) com crédito em SP (R24, referências a validar); só CFOPs 1.126/2.126 e 1.653/2.653 geram crédito; uso e consumo sem crédito, com alerta de peça de veículo e combustível por NCM; qualquer outro crédito é erro; CST removido. Substitui a v0.1.0, que era rascunho e nunca foi aprovada.',
+
+    policy: {
+      valorUnitarioAlerta: 5000,    // alerta de possível ativo/melhoria (não decide sozinho)
+      vidaUtilMesesMin: 12,         // acima disso, tende a ativo imobilizado
+      amostraConcordancia: 0.05,    // % das concordâncias sorteadas para testar a própria regra
+      toleranciaReconciliacao: 1.0, // R$
+      toleranciaCalculoIcms: 0.05   // R$: diferença aceita entre base x alíquota e o valor do ICMS
+    },
+
+    cfop: cf,
+
+    // credito: 'sim' | 'nao' | 'revisar'. elegivel: o CFOP pode gerar crédito (o item ainda precisa se enquadrar).
+    natureza: {
+      insumoPrestacao: { label: 'Insumo da prestação de serviço', credito: 'sim', elegivel: true, rule: 'R01', editavel: true },
+      combustivel: { label: 'Combustível e lubrificante', credito: 'sim', elegivel: true, rule: 'R05', editavel: true },
+      energia: { label: 'Energia elétrica', credito: 'revisar', elegivel: true, rule: 'R06', editavel: true },
+      usoConsumo: { label: 'Uso e consumo', credito: 'nao', rule: 'R03', editavel: false },
+      ativo: { label: 'Ativo imobilizado', credito: 'nao', rule: 'R04', editavel: false },
+      servicoISS: { label: 'Serviço tributado pelo ISSQN', credito: 'nao', rule: 'R07', editavel: false },
+      semCredito: { label: 'Entrada sem crédito ordinário (bonificação, remessa, conserto, comodato)', credito: 'nao', rule: 'R09', editavel: false },
+      transporte: { label: 'Serviço de transporte contratado', credito: 'nao', rule: 'R22', editavel: false },
+      ciap: { label: 'Crédito de ativo imobilizado (CIAP)', credito: 'revisar', elegivel: true, rule: 'R24', editavel: false },
+      lancamento: { label: 'Lançamento de crédito', credito: 'nao', rule: 'R22', editavel: false },
+      outras: { label: 'CFOP sem crédito esperado', credito: 'nao', rule: 'R22', editavel: false }
+    },
+
+    // NCM (prefixos) de combustível/lubrificante e de peça para veículo. Rascunho: revisar com o responsável.
+    ncmCombustivel: ['2710', '2711', '2207', '3826'],
+    ncmPecaVeiculo: ['4011', '4012', '4013', '6813', '7009', '8409', '8421', '8482', '8483', '8507', '8511', '8512', '8708', '8716'],
+
+    // Palavras-chave (comparadas sem acento, em maiúsculas)
+    keywords: {
+      componenteMaior: ['CAIXA DE MUDANCA', 'REMAN', 'RETROFIT', 'REFORMA', 'RECONDICION'],
+      pecaVeiculo: ['PNEU', 'PASTILHA', 'LONA DE FREIO', 'AMORTECEDOR', 'EMBREAGEM', 'FILTRO DE OLEO', 'FILTRO DE AR', 'FILTRO DE COMBUSTIVEL', 'DISCO DE FREIO', 'BUCHA DE SUSPENSAO', 'MOTOR DE PARTIDA', 'ALTERNADOR', 'BATERIA AUTOMOTIVA', 'LAMPADA FAROL'],
+      usoConsumoMaterial: ['PAPEL TOALHA', 'PAPEL HIGIENICO', 'DETERGENTE', 'VASSOURA', 'CANETA', 'UNIFORME', 'COPO DESCARTAVEL', 'MATERIAL DE LIMPEZA', 'MATERIAL DE ESCRITORIO', 'CAFE', 'LUVA'],
+      semQtdFracionada: ['DIESEL', 'ARLA', 'ENERGIA', 'GASOLINA', 'ETANOL', 'GLP']
+    },
+
+    // Base legal e dono de cada regra. A ferramenta só cita regras que existem aqui.
+    rules: {
+      R01: { camada: 'CFOP x natureza', texto: 'Insumo da prestação de serviço de transporte (CFOP 1.126/2.126): pode gerar crédito de ICMS se o item for mesmo insumo da frota. O crédito pode vir destacado no item ou lançado por ajuste.', base: 'Art. 20, LC 87/96; legislação estadual e regime de apuração do contribuinte.' },
+      R03: { camada: 'CFOP x natureza', texto: 'Material de uso e consumo (CFOP 1.556/2.556 e 1.407/2.407): transportadora não aproveita crédito de ICMS.', base: 'Art. 33, I, LC 87/96 (redação da LC 171/2019: crédito a partir de 01/01/2033). Confirmar a data vigente.' },
+      R04: { camada: 'CFOP x natureza', texto: 'Ativo imobilizado: o crédito de ICMS, quando existe, é apropriado em 48 parcelas pelo CIAP. Conferir a apropriação.', base: 'Art. 20, §§ 5º e seguintes, LC 87/96.' },
+      R05: { camada: 'CFOP x natureza', texto: 'Combustível e lubrificante (CFOP 1.653/2.653): pode gerar crédito se a NCM for de combustível ou lubrificante e o destino for a frota. O ICMS pode vir destacado para controle ou lançado por ajuste.', base: 'Legislação estadual; Convênio ICMS 199/2022 (monofásico).' },
+      R06: { camada: 'CFOP x natureza', texto: 'Energia elétrica: o crédito depende da hipótese de uso. Conferir também duplicidade de linhas e de crédito.', base: 'Art. 33, II, LC 87/96 e legislação estadual.' },
+      R07: { camada: 'CFOP x natureza', texto: 'Aquisição de serviço tributado pelo ISSQN (CFOP 1.933/2.933): não é mercadoria, não tem NCM e não gera crédito de ICMS.', base: 'Art. 156, III, CF/88; LC 116/2003; art. 2º, LC 87/96.' },
+      R09: { camada: 'CFOP x natureza', texto: 'Entrada sem crédito ordinário (bonificação, remessa, conserto, comodato, depósito): não gera crédito de ICMS na entrada.', base: 'Art. 20, LC 87/96 (crédito vinculado à operação tributada).' },
+      R11: { camada: 'NCM', texto: 'NCM ausente, zerada ou com tamanho inválido em mercadoria: a NCM define o enquadramento. Conferir na NF-e.', base: 'Controle interno.' },
+      R13: { camada: 'Vida útil', texto: 'Valor unitário alto ou componente maior não decide sozinho: decide a vida útil. Dura até a próxima manutenção = insumo; mais tempo ou melhoria = ativo (CIAP).', base: 'Art. 20, LC 87/96; política de ativação do cliente.' },
+      R14: { camada: 'Alerta', texto: 'O valor do ICMS não bate com base x alíquota. Conferir a NF-e e a escrituração.', base: 'Controle interno.' },
+      R15: { camada: 'Alerta', texto: 'Possível duplicidade de linha ou de crédito (mesma chave/documento, mesma base e mesma quantidade).', base: 'Controle interno.' },
+      R16: { camada: 'Alerta', texto: 'Quantidade fracionada em peça: dado de cadastro ou NF a conferir antes de reclassificar.', base: 'Controle interno.' },
+      R18: { camada: 'Tabela-mestre', texto: 'Decisão da tabela-mestre de fornecedor ou NCM aplicada (decide uma vez e vale para os meses seguintes).', base: 'Decisão registrada na tabela-mestre com responsável e data.' },
+      R19: { camada: 'Política', texto: 'Crédito definido pela política do responsável para esta natureza (sobrescreve o padrão do pacote).', base: 'Cadastro de apoio: política de crédito por natureza.' },
+      R20: { camada: 'Destino', texto: 'Veículo de passeio ou outro uso fora da prestação de transporte: sem crédito.', base: 'Art. 33, I, LC 87/96.' },
+      R21: { camada: 'NCM x CFOP', texto: 'NCM ou descrição de peça para veículo (ou de combustível) em CFOP de uso e consumo: possível erro de reclassificação. Se o item for da frota, o CFOP deveria ser o de insumo (perda potencial de crédito).', base: 'Art. 20, LC 87/96; controle interno.' },
+      R22: { camada: 'CFOP x natureza', texto: 'CFOP que não gera crédito de ICMS para transportadora: qualquer crédito escriturado aqui deve ser verificado.', base: 'Art. 20, LC 87/96; regime de apuração do contribuinte.' },
+      R24: { camada: 'CFOP x natureza', texto: 'CFOP 1.604 (lançamento de crédito do ativo imobilizado): em SP o crédito é regulamentado e deve ser controlado no CIAP. Fora de SP, a regra depende da legislação do estado.', base: 'Art. 61, RICMS-SP; Portaria CAT 25/01; Portaria CAT 41/03; Decisão Normativa CAT 01/01; Resposta à Consulta 30809/2024 (referências informadas pelo responsável, a validar).' },
+      R23: { camada: 'NCM x CFOP', texto: 'Descrição de material de uso e consumo (limpeza, escritório, uniforme, EPI) em CFOP de insumo: verificar o enquadramento.', base: 'Art. 33, I, LC 87/96; controle interno.' }
+    },
+
+    // Evidências que cada pendência pede
+    evidences: {
+      USO_REAL: 'Uso real do item (prestação de transporte ou uso e consumo)',
+      VIDA_UTIL: 'Vida útil estimada (histórico de troca ou ordem de serviço)',
+      ATIVO: 'Política de ativação e laudo (ativo x manutenção)',
+      CIAP: 'Apropriação do crédito pelo CIAP (parcelas de 1/48)',
+      NF_QTD: 'Conferir quantidade e valores na NF-e',
+      NCM: 'Conferir NCM na NF-e/XML',
+      DUPLICIDADE: 'Conferir as NFs e manter o crédito uma vez só',
+      REGRA_UF: 'Norma estadual e regime do contribuinte para esta natureza',
+      CFOP_PECA: 'Confirmar se o item é da frota e, se for, reclassificar o CFOP'
+    }
+  };
+});
+
+</script>
+<script>
+/* Registro das versões de regras. Para publicar uma versão nova:
+ * 1) copie rules/vX.Y.Z.js para o novo número e altere;
+ * 2) adicione o <script> em index.html (antes deste arquivo);
+ * 3) acrescente o número aqui. A versão mais recente (última da lista) é a padrão.
+ * Nunca apague nem edite uma versão aprovada. */
+(function (root, factory) {
+  var api = factory(typeof module === 'object' && module.exports ? function () {
+    return { '0.2.0': require('./v0.2.0.js') };
+  } : function () { return root.RULE_PACKS || {}; });
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.RulesRegistry = api;
+})(typeof window !== 'undefined' ? window : this, function (load) {
+  var ORDER = ['0.2.0'];
+  var packs = load();
+  return {
+    versions: function () { return ORDER.slice(); },
+    latest: function () { return ORDER[ORDER.length - 1]; },
+    get: function (v) { return packs[v || ORDER[ORDER.length - 1]]; }
+  };
+});
+
+</script>
+<script>
+/*
+ * Importador genérico: lê qualquer relatório de entradas (qualquer ERP) por mapeamento de colunas.
+ * Tolera célula mesclada e quebra de linha dentro da célula (cabeçalho ou dado), em .xlsx, .xls e .csv.
+ * Funciona no navegador e no Node (testável sem biblioteca de planilha: recebe linhas já lidas).
+ */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.Importer = api;
+})(typeof window !== 'undefined' ? window : this, function () {
+  'use strict';
+
+  // Normaliza para comparar cabeçalhos: sem acento, maiúsculo, quebra de linha e símbolos viram espaço.
+  function norm(s) {
+    return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim();
+  }
+  // Texto de célula: quebras de linha, tabs e espaços repetidos viram um espaço só.
+  function cleanText(v) {
+    if (typeof v !== 'string') return v;
+    return v.replace(/[\r\n\t ]+/g, ' ').replace(/ {2,}/g, ' ').trim();
+  }
+
+  // Campos do modelo interno. required = sem a coluna não há análise.
+  // (A NCM é coluna obrigatória, mas pode vir vazia: serviço tributado pelo ISSQN não tem NCM.)
+  var FIELDS = [
+    { key: 'cfop', label: 'CFOP', required: true, syn: ['CFOP', 'CFOP ENTRADA', 'CODIGO FISCAL', 'COD FISCAL', 'COD CFOP', 'CODIGO CFOP'] },
+    { key: 'ncm', label: 'NCM', required: true, syn: ['NCM', 'NCM SH', 'CLASSIFICACAO FISCAL'] },
+    { key: 'descricao', label: 'Descrição do item', required: true, syn: ['DESCRICAO', 'DESC PRODUTO', 'DESCRICAO PRODUTO', 'DESCRICAO DO PRODUTO', 'DESCRICAO DO ITEM', 'DESCR ITEM', 'PRODUTO', 'ITEM', 'MERCADORIA'] },
+    { key: 'vtotal', label: 'Valor do item (antes do desconto)', required: true, syn: ['VL ITEM', 'VALOR DO ITEM', 'VALOR PRODUTO', 'VLR PRODUTO', 'TOTAL ITEM', 'VLR TOTAL', 'VALOR TOTAL', 'TOTAL'] },
+    { key: 'cstAtual', label: 'CST de ICMS (só informativo)', syn: ['CST ICMS', 'CST ATUAL', 'CST', 'SITUACAO TRIBUTARIA', 'SIT TRIBUTARIA', 'CST ICMS ATUAL'] },
+    { key: 'baseIcms', label: 'Base de cálculo do ICMS', syn: ['BASE ICMS', 'BC ICMS', 'BASE DE CALCULO ICMS', 'BASE CALCULO ICMS', 'BASE ICMS ATUAL', 'VL BC ICMS', 'B C ICMS'] },
+    { key: 'aliqIcms', label: 'Alíquota do ICMS', syn: ['ALIQ ICMS', 'ALIQUOTA ICMS', 'ALIQUOTA', 'ALIQ'] },
+    { key: 'icms', label: 'Valor do ICMS', syn: ['VALOR ICMS', 'VLR ICMS', 'VL ICMS', 'ICMS', 'ICMS ATUAL'] },
+    { key: 'icmsCredito', label: 'ICMS creditado (se o relatório trouxer)', syn: ['ICMS CREDITADO', 'CREDITO ICMS', 'ICMS CREDITO', 'VALOR CREDITO ICMS', 'CREDITO DE ICMS', 'ICMS A CREDITAR'] },
+    { key: 'fornecedor', label: 'Fornecedor (razão social)', syn: ['FORNECEDOR', 'RAZAO SOCIAL', 'EMITENTE', 'NOME FORNECEDOR', 'NOME PART', 'NOME'] },
+    { key: 'cnpj', label: 'CNPJ do fornecedor', syn: ['CNPJ', 'CNPJ FORNECEDOR', 'CNPJ EMITENTE', 'CNPJ CPF'] },
+    { key: 'doc', label: 'Número do documento', syn: ['DOC', 'NUMERO', 'NF', 'NOTA', 'NUMERO NF', 'NUM DOC', 'NRO NF', 'N NF', 'N DOC', 'NUMERO DOCUMENTO'] },
+    { key: 'data', label: 'Data', syn: ['DATA', 'EMISSAO', 'DATA EMISSAO', 'DATA ENTRADA', 'DT ENTRADA', 'DT DOC', 'DT E S'] },
+    { key: 'qtd', label: 'Quantidade', syn: ['QTD', 'QTDE', 'QUANTIDADE'] },
+    { key: 'vunit', label: 'Valor unitário', syn: ['VLR UNIT', 'VALOR UNIT', 'VALOR UNITARIO', 'PRECO UNITARIO', 'VL UNITARIO'] },
+    { key: 'desconto', label: 'Desconto', syn: ['DESCONTO', 'VLR DESCONTO', 'VALOR DESCONTO', 'VL DESC'] },
+    { key: 'chave', label: 'Chave da NF-e', syn: ['CHAVE NF', 'CHAVE', 'CHAVE DE ACESSO', 'CHAVE NFE', 'CHV NFE'] },
+    { key: 'uf', label: 'UF', syn: ['UF'] },
+    { key: 'placa', label: 'Placa (se o relatório trouxer)', syn: ['PLACA', 'PLACA VEICULO', 'VEICULO'] }
+  ];
+
+  // Campos de valor: se a célula só está preenchida por mescla (repetida), não é somada de novo.
+  var VALOR_KEYS = ['vtotal', 'vunit', 'qtd', 'desconto', 'baseIcms', 'icms', 'icmsCredito'];
+
+  function parseNumber(v) {
+    if (v == null || v === '') return 0;
+    if (typeof v === 'number') return v;
+    var s = String(v).trim().replace(/[R$\s%]/g, '');
+    if (s.indexOf(',') !== -1) s = s.replace(/\./g, '').replace(',', '.');
+    var n = parseFloat(s); return isNaN(n) ? 0 : n;
+  }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function parseDate(v) {
+    if (v == null || v === '') return '';
+    if (v instanceof Date && !isNaN(v)) return v.getUTCFullYear() + '-' + pad(v.getUTCMonth() + 1) + '-' + pad(v.getUTCDate());
+    if (typeof v === 'number' && v > 20000 && v < 80000) { var d = new Date(Math.round((v - 25569) * 86400000)); return d.getUTCFullYear() + '-' + pad(d.getUTCMonth() + 1) + '-' + pad(d.getUTCDate()); }
+    var s = String(v), m = s.match(/(\d{2})\/(\d{2})\/(\d{4})/); if (m) return m[3] + '-' + m[2] + '-' + m[1];
+    m = s.match(/(\d{4})-(\d{2})-(\d{2})/); return m ? m[0] : '';
+  }
+
+  // ---------- CSV: separador detectado (; , tab), aspas e quebra de linha dentro de célula ----------
+  function detectDelimiter(text) {
+    var head = text.slice(0, 5000), counts = { ';': 0, ',': 0, '\t': 0 }, q = false;
+    for (var i = 0; i < head.length; i++) {
+      var ch = head[i];
+      if (ch === '"') q = !q;
+      else if (!q && counts[ch] != null) counts[ch]++;
+    }
+    return counts[';'] >= counts[','] && counts[';'] >= counts['\t'] ? ';' : (counts['\t'] > counts[','] ? '\t' : ',');
+  }
+  function parseCsv(text, delim) {
+    text = String(text == null ? '' : text).replace(/^﻿/, '');
+    delim = delim || detectDelimiter(text);
+    var rows = [], row = [], cur = '', q = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (q) {
+        if (ch === '"') {
+          var nx = text[i + 1];
+          if (nx === '"') { cur += '"'; i++; }
+          else if (nx === undefined || nx === delim || nx === '\n' || nx === '\r') q = false;
+          else cur += ch;                       // aspa solta dentro de campo entre aspas
+        } else cur += ch;
+      } else if (ch === '"' && cur === '') q = true;   // aspa só abre campo no começo dele
+      else if (ch === delim) { row.push(cur); cur = ''; }
+      else if (ch === '\n' || ch === '\r') {
+        if (ch === '\r' && text[i + 1] === '\n') i++;
+        row.push(cur); cur = ''; rows.push(row); row = [];
+      } else cur += ch;
+    }
+    if (cur !== '' || row.length) { row.push(cur); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (c) { return String(c).trim() !== ''; }); });
+  }
+
+  // ---------- células mescladas: repete o valor da mescla em todas as células cobertas ----------
+  // merges: formato do SheetJS ({ s:{r,c}, e:{r,c} }), com índices relativos à matriz "rows".
+  // Devolve { rows, filled }: filled marca as células preenchidas só por mescla.
+  function fillMerges(rows, merges) {
+    var filled = {};
+    (merges || []).forEach(function (m) {
+      var top = rows[m.s.r] ? rows[m.s.r][m.s.c] : null;
+      for (var r = m.s.r; r <= m.e.r; r++) {
+        if (!rows[r]) rows[r] = [];
+        for (var c = m.s.c; c <= m.e.c; c++) {
+          if (r === m.s.r && c === m.s.c) continue;
+          if (rows[r][c] == null || rows[r][c] === '') { rows[r][c] = top; filled[r + ',' + c] = true; }
+        }
+      }
+    });
+    return { rows: rows, filled: filled };
+  }
+
+  // Limpa quebras de linha e espaços de todas as células de texto.
+  function cleanRows(rows) {
+    return rows.map(function (r) { return (r || []).map(cleanText); });
+  }
+
+  // Procura a linha de cabeçalho: a que casa com mais campos conhecidos.
+  function detectHeaderRow(rows) {
+    var best = 0, bestScore = -1;
+    for (var i = 0; i < Math.min(rows.length, 20); i++) {
+      var row = rows[i] || [], score = 0;
+      var hs = row.map(norm);
+      FIELDS.forEach(function (f) { if (f.syn.some(function (s) { return hs.indexOf(s) !== -1; })) score++; });
+      if (score > bestScore) { bestScore = score; best = i; }
+    }
+    return best;
+  }
+
+  // Mapeia automaticamente cada campo para o índice da coluna (ou -1). Exata primeiro, depois "contém".
+  function autoMap(headerRow) {
+    var hs = (headerRow || []).map(norm), map = {}, used = {};
+    FIELDS.forEach(function (f) {
+      var idx = -1;
+      for (var i = 0; i < f.syn.length && idx === -1; i++) { var p = hs.indexOf(f.syn[i]); if (p !== -1 && !used[p]) idx = p; }
+      map[f.key] = idx; if (idx !== -1) used[idx] = true;
+    });
+    FIELDS.forEach(function (f) {
+      if (map[f.key] !== -1) return;
+      for (var i = 0; i < f.syn.length && map[f.key] === -1; i++) {
+        if (f.syn[i].length < 6) continue;
+        for (var j = 0; j < hs.length; j++) if (!used[j] && hs[j] && hs[j].indexOf(f.syn[i]) !== -1) { map[f.key] = j; used[j] = true; break; }
+      }
+    });
+    return map;
+  }
+
+  function missingRequired(map) { return FIELDS.filter(function (f) { return f.required && (map[f.key] == null || map[f.key] < 0); }).map(function (f) { return f.label; }); }
+
+  function normCst(raw) {
+    var d = String(raw == null ? '' : raw).replace(/\D/g, '');
+    if (!d) return '';
+    return d.length >= 2 ? d.slice(-2) : '0' + d;
+  }
+
+  function buildItems(rows, headerIdx, map, filled) {
+    filled = filled || {};
+    var hdrRow = rows[headerIdx] || [];
+    function vazio(v) { return v == null || v === ''; }
+    function cell(x, r, k) {
+      var i = map[k]; if (i == null || i < 0) return null;
+      if (filled[r + ',' + i] && VALOR_KEYS.indexOf(k) !== -1) return null;
+      var v = cleanText(x[i]);
+      if (vazio(v)) {
+        // cabeçalho mesclado em duas colunas: o dado costuma ficar na vizinha (mesmo nome ou nome em branco)
+        var nome = norm(hdrRow[i]), vizinhas = [i + 1, i - 1];
+        for (var n = 0; n < vizinhas.length; n++) {
+          var j = vizinhas[n], nj = norm(hdrRow[j]);
+          if (j >= 0 && (nj === '' || nj === nome) && !vazio(cleanText(x[j]))) { v = cleanText(x[j]); break; }
+        }
+      }
+      return v;
+    }
+    var items = [];
+    for (var r = headerIdx + 1; r < rows.length; r++) {
+      var x = rows[r]; if (!x) continue;
+      var desc = cell(x, r, 'descricao'), vt = cell(x, r, 'vtotal');
+      if ((desc == null || desc === '') && (vt == null || vt === '')) continue;
+      var ncm = cell(x, r, 'ncm'), cnpj = cell(x, r, 'cnpj'), doc = cell(x, r, 'doc');
+      var qtd = parseNumber(cell(x, r, 'qtd')), vitem = parseNumber(vt), vunit = parseNumber(cell(x, r, 'vunit'));
+      if (!vunit && qtd) vunit = vitem / qtd;
+      // regra: valor contábil = valor do item - desconto
+      var descontoVal = parseNumber(cell(x, r, 'desconto')), vtotal = Math.round((vitem - descontoVal) * 100) / 100;
+      var credRaw = cell(x, r, 'icmsCredito');
+      items.push({
+        id: items.length + 1, doc: doc == null ? '' : String(doc), data: parseDate(x[map.data]),
+        cfop: String(cell(x, r, 'cfop') == null ? '' : cell(x, r, 'cfop')).replace(/\D/g, ''),
+        fornecedor: cell(x, r, 'fornecedor') || '', cnpj: cnpj == null ? '' : String(cnpj), uf: cell(x, r, 'uf') || '',
+        ncm: ncm == null ? '' : String(ncm), descricao: desc == null ? '' : String(desc),
+        qtd: qtd, vunit: vunit, vitem: vitem, vtotal: vtotal, desconto: descontoVal,
+        cstAtual: normCst(cell(x, r, 'cstAtual')),
+        baseIcms: parseNumber(cell(x, r, 'baseIcms')), aliqIcms: parseNumber(cell(x, r, 'aliqIcms')), icms: parseNumber(cell(x, r, 'icms')),
+        icmsCredito: map.icmsCredito >= 0 ? parseNumber(credRaw) : null,
+        chave: String(cell(x, r, 'chave') || ''), placa: String(cell(x, r, 'placa') || '')
+      });
+    }
+    return items;
+  }
+
+  // Aviso se a coluna de CST parece de PIS/COFINS (valores que só existem lá) em vez de ICMS.
+  function cstPareceOutroTributo(items) {
+    var soPis = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '49', '52', '53', '54', '55', '56', '58', '61', '62', '63', '64', '65', '66', '67', '71', '72', '73', '74', '75', '98', '99'];
+    var n = 0, tot = 0;
+    items.forEach(function (i) { if (i.cstAtual) { tot++; if (soPis.indexOf(i.cstAtual) !== -1) n++; } });
+    return tot > 0 && n / tot > 0.5;
+  }
+
+  function signature(headerRow) { return (headerRow || []).map(norm).filter(Boolean).join('|'); }
+
+  return {
+    FIELDS: FIELDS, norm: norm, cleanText: cleanText, parseNumber: parseNumber, parseDate: parseDate,
+    parseCsv: parseCsv, detectDelimiter: detectDelimiter, fillMerges: fillMerges, cleanRows: cleanRows,
+    detectHeaderRow: detectHeaderRow, autoMap: autoMap, missingRequired: missingRequired, buildItems: buildItems,
+    cstPareceOutroTributo: cstPareceOutroTributo, signature: signature
+  };
+});
+
+</script>
+<script>
+/*
+ * Ferramenta de regras determinística (sem IA) para validação gerencial de ICMS.
+ * Mesma entrada + mesma versão de regras = mesmo resultado.
+ * Confere (1) CFOP x natureza da operação e (2) CST e crédito de ICMS, comparando o que está escriturado no sistema com a regra.
+ * Funil, nesta ordem: CFOP -> NCM x descrição -> destino -> vida útil/natureza -> alertas.
+ * Roda no navegador e no Node (tests/engine.test.js).
+ */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.Engine = api;
+})(typeof window !== 'undefined' ? window : this, function () {
+  'use strict';
+
+  function norm(s) {
+    return String(s == null ? '' : s).normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
+  }
+  function hasAny(text, list) {
+    for (var i = 0; i < list.length; i++) if (text.indexOf(list[i]) !== -1) return list[i];
+    return null;
+  }
+  function round2(n) { return Math.round((n + Number.EPSILON) * 100) / 100; }
+  function digits(s) { return String(s == null ? '' : s).replace(/\D/g, ''); }
+  function ncmValid(n) { var d = digits(n); return d.length === 8 && !/^0+$/.test(d); }
+  function baseOf(it) { return Math.max(0, it.vtotal || 0); } // vtotal já é o valor contábil (item - desconto)
+  function aliqOf(it) { var a = it.aliqIcms || 0; return a > 1 ? a / 100 : a; }
+
+  // ICMS que o item pode gerar: o destacado; se não houver, base x alíquota.
+  function potencialOf(it) {
+    if ((it.icms || 0) > 0) return round2(it.icms);
+    if ((it.baseIcms || 0) > 0 && aliqOf(it) > 0) return round2(it.baseIcms * aliqOf(it));
+    return 0;
+  }
+
+  // Crédito escriturado: da coluna "ICMS creditado" se mapeada; senão, o valor de ICMS escriturado no item.
+  function escrituradoOf(it, P) {
+    if (it.icmsCredito != null) {
+      var v = round2(it.icmsCredito);
+      return { valor: v, creditou: v > 0, conhecido: true, inferido: false };
+    }
+    var p = potencialOf(it);
+    return { valor: p, creditou: p > 0, conhecido: true, inferido: true };
+  }
+
+  // ---------- varredura prévia: duplicidades e CST em branco ----------
+  function scan(items, P) {
+    var seen = {}, dupGeneral = {}, energy = {}, dupEnergy = {}, blank = [];
+    items.forEach(function (it) {
+      var key = it.chave
+        ? [it.chave, it.ncm, it.qtd, baseOf(it)].join('|')
+        : [it.doc, it.cnpj, it.ncm, norm(it.descricao), it.qtd, baseOf(it)].join('|');
+      if (seen[key] != null) { dupGeneral[it.id] = seen[key]; dupGeneral[seen[key]] = seen[key]; }
+      else seen[key] = it.id;
+      if (P.cfop[digits(it.cfop)] === 'energia') {
+        var ek = [Math.round((it.qtd || 0) * 1000), Math.round(baseOf(it) * 100)].join('|');
+        (energy[ek] = energy[ek] || []).push(it.id);
+      }
+    });
+    Object.keys(energy).forEach(function (k) { if (energy[k].length > 1) energy[k].forEach(function (id) { dupEnergy[id] = true; }); });
+    return { dupGeneral: dupGeneral, dupEnergy: dupEnergy, blankCst: blank };
+  }
+
+  // ---------- reconciliação ----------
+  // declared = ICMS creditado total no sistema (opcional).
+  function reconcile(items, declared, tol, P) {
+    var tot = { itens: items.length, valor: 0, credito: 0, inferido: false };
+    items.forEach(function (it) {
+      tot.valor += it.vtotal || 0;
+      var e = escrituradoOf(it, P); tot.credito += e.valor; if (e.inferido) tot.inferido = true;
+    });
+    tot.valor = round2(tot.valor); tot.credito = round2(tot.credito);
+    var checks = [];
+    var temDecl = declared != null && !isNaN(declared);
+    if (temDecl) checks.push({ nome: 'ICMS creditado nos itens x ICMS creditado no sistema', esperado: round2(declared), obtido: tot.credito, ok: Math.abs(declared - tot.credito) <= tol, declarado: true });
+    var falhou = checks.filter(function (c) { return !c.ok; });
+    return { totais: tot, checks: checks, semDeclarado: !temDecl, status: falhou.length ? 'parar' : (checks.length ? 'ok' : 'sem-base') };
+  }
+
+  // ---------- classificação de um item ----------
+  function classifyItem(it, ctx) {
+    var P = ctx.pack, K = P.keywords, pol = P.policy;
+    var desc = norm(it.descricao), cfop = digits(it.cfop), ncm = digits(it.ncm);
+    var ev = Object.assign({}, it.placa ? { placa: it.placa } : {}, (ctx.evid && ctx.evid[it.id]) || {});
+    var nat = P.cfop[cfop] || 'outras';
+    var alerts = [], pend = [], rules = [];
+    var r = { id: it.id, natureza: nat, naturezaLabel: P.natureza[nat].label, credit: null, status: 'revisar', recom: 'revisar', rules: rules, reason: '', alerts: alerts, pend: pend, evidenceLevel: null };
+
+    function addAlert(code, rule, text) { alerts.push({ code: code, rule: rule, text: text }); }
+    function addPend(c) { if (pend.indexOf(c) === -1) pend.push(c); }
+    function cite(id) { if (rules.indexOf(id) === -1) rules.push(id); }
+    function decide(credit, status, rule, extra) {
+      r.credit = credit; r.status = status; cite(rule);
+      r.recom = credit === true ? 'creditar' : (credit === false ? 'nao-creditar' : 'revisar');
+      r.reason = P.rules[rule].texto + (extra ? ' ' + extra : '');
+      return r;
+    }
+    function revisar(rule, evid, extra) { evid.forEach(addPend); return decide(null, 'revisar', rule, extra); }
+
+    var esc = escrituradoOf(it, P);
+    var comp = hasAny(desc, K.componenteMaior);
+    var altoValor = (it.vunit || 0) >= pol.valorUnitarioAlerta;
+    var fraciona = (it.qtd || 0) % 1 !== 0 && !hasAny(desc, K.semQtdFracionada);
+    var ehServico = nat === 'servicoISS';
+
+    // ----- alertas fixos (não decidem sozinhos) -----
+    var N = P.natureza[nat];
+    var ehPecaNcm = P.ncmPecaVeiculo.some(function (p) { return ncm.indexOf(p) === 0; });
+    var ehPeca = ehPecaNcm || !!hasAny(desc, K.pecaVeiculo);
+    var ehComb = P.ncmCombustivel.some(function (p) { return ncm.indexOf(p) === 0; });
+    if (!ehServico && ['lancamento', 'ciap', 'energia', 'transporte'].indexOf(nat) === -1 && !ncmValid(ncm)) addAlert('NCM', 'R11', 'NCM ausente, zerada ou com tamanho inválido.');
+    if (ctx.scan.dupEnergy[it.id]) addAlert('ENERGIA_DUP', 'R06', 'Mesma quantidade e mesma base em outra linha de energia: possível crédito em duplicidade.');
+    if (ctx.scan.dupGeneral[it.id] != null) addAlert('DUPLICIDADE', 'R15', 'Mesma chave/documento, mesma base e mesma quantidade de outra linha.');
+    if (esc.creditou && nat === 'usoConsumo') addAlert('CRED_USO_CONSUMO', 'R03', 'Crédito de ICMS escriturado em CFOP de uso e consumo.');
+    if (esc.creditou && N.credito === 'nao' && nat !== 'usoConsumo' && !ehServico) addAlert('CRED_INDEVIDO', 'R22', 'Crédito de ICMS escriturado em CFOP que não gera crédito (' + cfop + ').');
+    if (ehServico && esc.creditou) addAlert('SERVICO_COM_ICMS', 'R07', 'Serviço tributado pelo ISSQN com crédito de ICMS escriturado.');
+    if (nat === 'usoConsumo' && ehPeca) addAlert('PECA_EM_USO_CONSUMO', 'R21', 'NCM ou descrição de peça para veículo em CFOP de uso e consumo.');
+    if (nat === 'usoConsumo' && ehComb) addAlert('COMBUSTIVEL_EM_USO_CONSUMO', 'R21', 'NCM de combustível ou lubrificante em CFOP de uso e consumo.');
+    if ((it.baseIcms || 0) > 0 && aliqOf(it) > 0 && (it.icms || 0) > 0) {
+      var esperado = round2(it.baseIcms * aliqOf(it));
+      if (Math.abs(esperado - it.icms) > pol.toleranciaCalculoIcms) addAlert('CALCULO_ICMS', 'R14', 'ICMS informado ' + it.icms.toFixed(2) + ' x base vezes alíquota ' + esperado.toFixed(2) + '.');
+    }
+    if (fraciona && (nat === 'insumoPrestacao' || nat === 'usoConsumo')) addAlert('QTD_FRACIONADA', 'R16', 'Quantidade fracionada (' + it.qtd + ') em peça.');
+    if (comp) addAlert('COMPONENTE_MAIOR', 'R13', 'Palavra-chave de componente maior/recondicionado: ' + comp + '.');
+    if (altoValor) addAlert('VALOR_ALTO', 'R13', 'Valor unitário ≥ R$ ' + pol.valorUnitarioAlerta.toLocaleString('pt-BR') + '.');
+
+    // ----- serviço tributado pelo ISSQN (CFOP 1.933/2.933): sem NCM, sem crédito de ICMS -----
+    if (ehServico) return decide(false, 'nocred', 'R07', ncmValid(ncm) ? '' : 'Sem NCM, como esperado para serviço.');
+
+    // ----- vínculo com a placa: prova x presunção -----
+    if (ev.placa) {
+      var tipo = ctx.fleet && ctx.fleet[norm(ev.placa)];
+      if (tipo) r.evidenceLevel = 'prova';
+      if (tipo === 'passeio') return decide(false, 'nocred', 'R20', 'Placa ' + ev.placa + ' cadastrada como carro de passeio.');
+    } else if (nat === 'insumoPrestacao' || nat === 'combustivel') {
+      r.evidenceLevel = 'presuncao';
+    }
+
+    // ----- tabela-mestre de fornecedor/NCM (decide uma vez) -----
+    var mst = (ctx.master && ((ctx.master.cnpj && ctx.master.cnpj[digits(it.cnpj)]) || (ctx.master.ncm && ctx.master.ncm[ncm]))) || null;
+    if (mst && mst.credito && !ctx.scan.dupEnergy[it.id] && ev.uso == null) {
+      if (mst.credito === 'sim') return decide(true, 'cred', 'R18', mst.nota ? '(' + mst.nota + ')' : '');
+      if (mst.credito === 'nao') return decide(false, 'nocred', 'R18', mst.nota ? '(' + mst.nota + ')' : '');
+    }
+
+    // ----- destino informado pelo revisor (evidência) -----
+    if (ev.uso) {
+      if (ev.uso === 'frota') { r.evidenceLevel = r.evidenceLevel || 'prova'; return decide(true, 'cred', 'R01', 'Destino confirmado: prestação de transporte.' + (nat === 'usoConsumo' ? ' O CFOP é de uso e consumo: reclassificar o CFOP.' : '')); }
+      if (ev.uso === 'passeio' || ev.uso === 'predio' || ev.uso === 'adm') return decide(false, 'nocred', 'R20', 'Destino confirmado: ' + (ev.uso === 'adm' ? 'administrativo' : ev.uso === 'predio' ? 'prédio' : 'veículo de passeio') + '.');
+      if (ev.uso === 'energia') return revisar('R06', ['REGRA_UF'], 'Destino confirmado: energia elétrica. O crédito depende da hipótese de uso e da legislação estadual.');
+      if (ev.uso === 'ativo') return revisar('R04', ['CIAP'], 'Destino confirmado: ativo imobilizado.');
+    }
+
+    // ----- vida útil informada -----
+    function vidaUtil() {
+      if (ev.vidaUtil != null && ev.vidaUtil !== '') {
+        var m = parseFloat(ev.vidaUtil);
+        if (!isNaN(m)) {
+          if (m <= pol.vidaUtilMesesMin) return decide(true, 'cred', 'R13', 'Vida útil informada de ' + m + ' meses (até ' + pol.vidaUtilMesesMin + '): insumo corrente.');
+          return revisar('R04', ['CIAP'], 'Vida útil informada de ' + m + ' meses (mais de ' + pol.vidaUtilMesesMin + '): ativo, crédito pelo CIAP.');
+        }
+      }
+      return null;
+    }
+
+    // ----- política do responsável por natureza (sobrescreve o padrão do pacote) -----
+    var pn = ctx.politica && ctx.politica[nat];
+    if (pn === 'sim' || pn === 'nao') return decide(pn === 'sim', pn === 'sim' ? 'cred' : 'nocred', 'R19', '(' + P.natureza[nat].label + ')');
+
+    // ----- funil por natureza -----
+    var h;
+    switch (nat) {
+      case 'insumoPrestacao':
+        if (!ncmValid(ncm)) return revisar('R11', ['NCM']);
+        if (fraciona) return revisar('R16', ['NF_QTD']);
+        if (hasAny(desc, K.usoConsumoMaterial)) return revisar('R23', ['USO_REAL']);
+        if (comp || altoValor) { h = vidaUtil(); if (h) return h; return revisar('R13', ['VIDA_UTIL', 'ATIVO']); }
+        return decide(true, 'cred', 'R01');
+      case 'combustivel':
+        if (!ncmValid(ncm)) return revisar('R11', ['NCM']);
+        if (!ehComb) return revisar('R05', ['NCM'], 'NCM ' + it.ncm + ' não é de combustível ou lubrificante.');
+        return decide(true, 'cred', 'R05');
+      case 'usoConsumo':
+        if (ehPeca || ehComb) { r.flag = 'verificar-peca'; return revisar('R21', ['CFOP_PECA']); }
+        return decide(false, 'nocred', 'R03');
+      case 'energia':
+        if (ctx.scan.dupEnergy[it.id]) return revisar('R06', ['DUPLICIDADE']);
+        return revisar('R06', ['REGRA_UF']);
+      case 'ciap':
+        if (String(ctx.uf || '').toUpperCase() === 'SP') { addPend('CIAP'); return decide(true, 'cred', 'R24', 'Estado do cliente: SP.'); }
+        return revisar('R24', ['REGRA_UF'], ctx.uf ? 'Estado do cliente: ' + String(ctx.uf).toUpperCase() + ' (regra validada só para SP).' : 'UF do cliente não informada (regra validada só para SP).');
+      case 'semCredito': return decide(false, 'nocred', 'R09');
+      default: return decide(false, 'nocred', 'R22');
+    }
+  }
+
+  // ---------- comparação: o escriturado no sistema contra as regras ----------
+  function compare(it, res, ctx) {
+    var P = ctx.pack, esc = escrituradoOf(it, P), pot = potencialOf(it), elegivelNat = !!P.natureza[res.natureza].elegivel;
+    var grupo, valor = 0, nota = '';
+    if (res.flag === 'verificar-peca') {
+      grupo = esc.creditou ? 'maior' : 'menor'; valor = esc.creditou ? esc.valor : pot;
+      nota = 'Peça para veículo ou combustível em CFOP de uso e consumo: verificar o item e, se for da frota, reclassificar o CFOP (possível perda de crédito).' + (esc.creditou ? ' Há crédito de ICMS escriturado nesse CFOP.' : '');
+    } else if (res.credit === null) {
+      grupo = 'semDecisao'; valor = esc.valor || pot;
+      nota = 'Falta: ' + res.pend.map(function (c) { return P.evidences[c] || c; }).join('; ') + '.';
+      if (esc.creditou) nota += ' O sistema já tem crédito escriturado sem essa evidência.';
+    } else if (res.credit === true && !elegivelNat) {
+      grupo = 'menor'; valor = pot;
+      nota = 'Destino confirmado como prestação de transporte em CFOP que não gera crédito: reclassificar o CFOP.';
+    } else if (res.credit === false && esc.creditou) {
+      grupo = 'maior'; valor = esc.valor;
+    } else grupo = 'concordancia';
+    if (esc.inferido && esc.creditou && grupo !== 'concordancia') nota = (nota ? nota + ' ' : '') + 'Crédito considerado pelo valor de ICMS escriturado (relatório sem coluna de ICMS creditado).';
+    var peso = { maior: 1.5, menor: 1, semDecisao: 0.5, concordancia: 0 }[grupo];
+    return {
+      grupo: grupo, valor: round2(valor), score: round2(valor * peso), nota: nota,
+      creditou: esc.creditou, escriturado: esc.valor, inferido: esc.inferido, potencial: pot,
+      exigeRevisaoHumana: grupo === 'maior'
+    };
+  }
+
+  // ---------- amostra aleatória (reprodutível) das concordâncias ----------
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function seedFrom(s) { var h = 2166136261; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function sample(ids, pct, seedText) {
+    var rnd = mulberry32(seedFrom(seedText || 'x')), arr = ids.slice();
+    for (var i = arr.length - 1; i > 0; i--) { var j = Math.floor(rnd() * (i + 1)); var t = arr[i]; arr[i] = arr[j]; arr[j] = t; }
+    return arr.slice(0, Math.min(arr.length, Math.max(arr.length ? 1 : 0, Math.ceil(arr.length * pct))));
+  }
+
+  // ---------- análise completa ----------
+  function analyze(items, ctx) {
+    ctx.scan = scan(items, ctx.pack);
+    var rows = items.map(function (it) {
+      var res = classifyItem(it, ctx);
+      var cmp = compare(it, res, ctx);
+      return { item: it, res: res, cmp: cmp };
+    });
+    var conc = rows.filter(function (r) { return r.cmp.grupo === 'concordancia'; }).map(function (r) { return r.item.id; });
+    var amostra = sample(conc, ctx.pack.policy.amostraConcordancia, ctx.periodo + '|' + ctx.pack.version);
+    var set = {}; amostra.forEach(function (id) { set[id] = true; });
+    rows.forEach(function (r) { r.amostra = !!set[r.item.id]; });
+    return { rows: rows, scan: ctx.scan, amostraIds: amostra };
+  }
+
+  function summarize(rows) {
+    var g = { concordancia: [0, 0], revisado: [0, 0], menor: [0, 0], maior: [0, 0], semDecisao: [0, 0] };
+    var st = { cred: 0, nocred: 0, revisar: 0 };
+    var total = 0, credEscriturado = 0;
+    rows.forEach(function (r) {
+      g[r.cmp.grupo][0]++; g[r.cmp.grupo][1] += r.cmp.valor;
+      st[r.res.status]++; total += r.item.vtotal || 0; credEscriturado += r.cmp.escriturado;
+    });
+    Object.keys(g).forEach(function (k) { g[k][1] = round2(g[k][1]); });
+    return { grupos: g, status: st, total: round2(total), creditoEscriturado: round2(credEscriturado), itens: rows.length,
+      concordanciaPct: rows.length ? g.concordancia[0] / rows.length : 0 };
+  }
+
+  // ---------- pendências de documentação por fornecedor ----------
+  function pendenciasPorFornecedor(rows, pack) {
+    var map = {};
+    rows.forEach(function (r) {
+      if (!r.res.pend.length) return;
+      var key = digits(r.item.cnpj) || r.item.fornecedor || 'sem-fornecedor';
+      var f = map[key] = map[key] || { fornecedor: r.item.fornecedor, cnpj: r.item.cnpj, itens: 0, valor: 0, docs: {}, evid: {} };
+      f.itens++; f.valor += r.item.vtotal || 0; f.docs[r.item.doc] = true;
+      r.res.pend.forEach(function (c) { f.evid[c] = (f.evid[c] || 0) + 1; });
+    });
+    return Object.keys(map).map(function (k) {
+      var f = map[k];
+      return { fornecedor: f.fornecedor, cnpj: f.cnpj, itens: f.itens, valor: round2(f.valor), docs: Object.keys(f.docs),
+        evidencias: Object.keys(f.evid).map(function (c) { return { codigo: c, texto: pack.evidences[c] || c, itens: f.evid[c] }; }) };
+    }).sort(function (a, b) { return b.valor - a.valor; });
+  }
+
+  // ---------- aprendizado: precedentes e regras candidatas ----------
+  function candidateRules(decisions, itemsById, minPrecedentes) {
+    var groups = {};
+    Object.keys(decisions).forEach(function (id) {
+      var d = decisions[id], it = itemsById[id];
+      if (!it || d.acao === 'rejeitar' || d.credito == null) return;
+      [['ncm', digits(it.ncm)], ['fornecedor', digits(it.cnpj)]].forEach(function (p) {
+        if (!p[1] || /^0+$/.test(p[1])) return;
+        var k = p[0] + '|' + p[1] + '|' + (d.credito ? 'sim' : 'nao');
+        var g = groups[k] = groups[k] || { escopo: p[0], chave: p[1], credito: d.credito ? 'sim' : 'nao', precedentes: [] };
+        g.precedentes.push(id);
+      });
+    });
+    return Object.keys(groups).map(function (k) { return groups[k]; })
+      .filter(function (g) { return g.precedentes.length >= (minPrecedentes || 2); })
+      .sort(function (a, b) { return b.precedentes.length - a.precedentes.length; });
+  }
+
+  return {
+    norm: norm, digits: digits, round2: round2, ncmValid: ncmValid,
+    scan: scan, reconcile: reconcile, classifyItem: classifyItem, compare: compare,
+    analyze: analyze, summarize: summarize, sample: sample, pendenciasPorFornecedor: pendenciasPorFornecedor,
+    candidateRules: candidateRules, potencialOf: potencialOf, escrituradoOf: escrituradoOf, baseOf: baseOf
+  };
+});
+
+</script>
+<script>
+/* Interface. Toda a lógica fiscal está em engine.js e rules/. Aqui só há leitura de arquivos, tela e exportação. */
+(function () {
+  'use strict';
+  var E = window.Engine, REG = window.RulesRegistry, IMP = window.Importer;
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var brl = function (n) { return (n || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }); };
+  var num = function (n, d) { return (n || 0).toLocaleString('pt-BR', { maximumFractionDigits: d == null ? 3 : d }); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function today() { return new Date().toISOString().slice(0, 10); }
+  function nowIso() { return new Date().toISOString(); }
+
+  var S = {
+    items: [], analyzed: false, out: null, rec: null, override: false,
+    evid: {}, decisions: {}, master: { cnpj: {}, ncm: {}, linhas: [] }, runAt: null,
+    page: 0, pageSize: 50, open: {}, avisos: [], log: []
+  };
+  var GRUPOS = {
+    maior: { nome: 'Crédito a maior', desc: 'Risco de glosa', tag: 't-maior', cor: 'c-maior', k: 'k-maior' },
+    menor: { nome: 'Revisar CFOP (possível insumo)', desc: 'Lançado em uso e consumo, mas parece insumo', tag: 't-menor', cor: 'c-menor', k: 'k-menor' },
+    semDecisao: { nome: 'Verificar', desc: 'Falta informação', tag: 't-sem', cor: 'c-sem', k: 'k-sem' },
+    revisado: { nome: 'Verificado após revisão', desc: 'Decisão manual aplicada', tag: 't-conc', cor: 'c-rev', k: 'k-conc' },
+    concordancia: { nome: 'Verificado pela ferramenta', desc: 'Sistema e regra batem', tag: 't-conc', cor: 'c-conc', k: 'k-conc' }
+  };
+
+  function msg(t, err) { var m = $('#msg'); m.textContent = t || ''; m.className = 'note' + (err ? ' err' : ''); }
+  function pack() { return REG.get($('#versaoRegras').value); }
+  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function sessKey() { return 'recl:' + ($('#cliente').value || 'sem-cliente') + ':' + ($('#competencia').value || 'sem-competencia'); }
+
+  /* ---------------- leitura de arquivos ---------------- */
+  function readFile(file) {
+    return new Promise(function (res, rej) {
+      var fr = new FileReader();
+      fr.onload = function () { res(fr.result); };
+      fr.onerror = function () { rej(fr.error); };
+      fr.readAsArrayBuffer(file);
+    });
+  }
+  function toNum(v) { return IMP.parseNumber(v); }
+
+  /* ---------- importação genérica: qualquer relatório de entradas, com mapeamento de colunas ---------- */
+  var RAW = null; // { name, wb | csvRows, names, cache, sheet, rows, filled, headerIdx, map }
+  // Lê a aba tolerando célula mesclada (valor repetido nas células cobertas) e quebra de linha dentro da célula.
+  function getSheet(nome) {
+    RAW.cache = RAW.cache || {};
+    if (RAW.cache[nome]) return RAW.cache[nome];
+    var out;
+    if (RAW.csvRows) out = { rows: IMP.cleanRows(RAW.csvRows), filled: {} };
+    else {
+      var ws = RAW.wb.Sheets[nome]; if (!ws) return { rows: [], filled: {} };
+      var rng = XLSX.utils.decode_range(ws['!ref'] || 'A1');
+      var rows = XLSX.utils.sheet_to_json(ws, { header: 1, raw: true, defval: null, blankrows: true });
+      var merges = (ws['!merges'] || []).map(function (m) { return { s: { r: m.s.r - rng.s.r, c: m.s.c - rng.s.c }, e: { r: m.e.r - rng.s.r, c: m.e.c - rng.s.c } }; })
+        .filter(function (m) { return m.s.r >= 0 && m.s.c >= 0; });
+      var f = IMP.fillMerges(rows, merges);
+      out = { rows: IMP.cleanRows(f.rows), filled: f.filled };
+    }
+    RAW.cache[nome] = out; return out;
+  }
+  function loadSheet(sheetName) {
+    var sh = getSheet(sheetName), rows = sh.rows;
+    RAW.sheet = sheetName; RAW.rows = rows; RAW.filled = sh.filled; RAW.headerIdx = IMP.detectHeaderRow(rows);
+    var hdr = rows[RAW.headerIdx] || [], sig = IMP.signature(hdr), saved = store('recl:map:' + sig);
+    RAW.sig = sig;
+    RAW.map = IMP.autoMap(hdr);
+    if (saved) { try { var m = JSON.parse(saved); Object.keys(m).forEach(function (k) { if (k in RAW.map) RAW.map[k] = m[k]; }); } catch (e) { /* usa o automático */ } }
+    renderMapping();
+  }
+  function renderMapping() {
+    var box = $('#mapping'), hdr = RAW.rows[RAW.headerIdx] || [], h = '';
+    var sheets = RAW.names, exemplo = {};
+    hdr.forEach(function (c, i) {
+      for (var r = RAW.headerIdx + 1; r < Math.min(RAW.rows.length, RAW.headerIdx + 60); r++) {
+        var v = (RAW.rows[r] || [])[i]; if (v != null && v !== '') { exemplo[i] = String(v).slice(0, 26); break; }
+      }
+    });
+    h += '<div class="row"><label>Aba com os itens <select id="mapSheet">' + sheets.map(function (n) { return '<option' + (n === RAW.sheet ? ' selected' : '') + '>' + esc(n) + '</option>'; }).join('') + '</select></label>'
+      + '<label>Linha do cabeçalho <input id="mapHdr" type="number" min="1" value="' + (RAW.headerIdx + 1) + '" style="width:90px"></label></div>';
+    h += '<p class="hint">Cada sistema chama as colunas de um jeito. Confira o que foi reconhecido e ajuste. Os campos marcados são obrigatórios. Células mescladas e quebras de linha dentro da célula são tratadas automaticamente.</p><div class="mapgrid">';
+    IMP.FIELDS.forEach(function (f) {
+      h += '<label' + '' + '>' + esc(f.label) + (f.required ? ' <b>*</b>' : '') + '<select data-map="' + f.key + '"><option value="-1">— não tem —</option>'
+        + hdr.map(function (c, i) { return c == null || c === '' ? '' : '<option value="' + i + '"' + (RAW.map[f.key] === i ? ' selected' : '') + '>' + esc(c) + (exemplo[i] != null ? ' — ex.: ' + esc(exemplo[i]) : ' — (vazia)') + '</option>'; }).join('') + '</select></label>';
+    });
+    h += '</div><div class="row actions"><button type="button" class="btn primary" id="btnMapOk">Usar este mapeamento</button></div>';
+    box.innerHTML = h; $('#mapWrap').hidden = false; $('#mapWrap').open = true;
+    $('#mapSheet').addEventListener('change', function (e) { loadSheet(e.target.value); });
+    $('#mapHdr').addEventListener('change', function (e) {
+      var n = Math.max(1, parseInt(e.target.value, 10) || 1) - 1; RAW.headerIdx = n; RAW.map = IMP.autoMap(RAW.rows[n] || []); renderMapping();
+    });
+    $('#btnMapOk').addEventListener('click', applyMapping);
+  }
+  function applyMapping() {
+    $$('[data-map]').forEach(function (s) { RAW.map[s.dataset.map] = parseInt(s.value, 10); });
+    var falta = IMP.missingRequired(RAW.map);
+    if (falta.length) { msg('Mapeie as colunas obrigatórias: ' + falta.join(', ') + '.', true); return; }
+    store('recl:map:' + RAW.sig, JSON.stringify(RAW.map));
+    var items = IMP.buildItems(RAW.rows, RAW.headerIdx, RAW.map, RAW.filled);
+    if (!items.length) { msg('Nenhuma linha de item encontrada abaixo do cabeçalho.', true); return; }
+    S.items = items;
+    S.avisosLeitura = [];
+    if (RAW.csvRows) {
+      var nc = RAW.rows[RAW.headerIdx].length, ruins = RAW.rows.slice(RAW.headerIdx + 1).filter(function (r) { return r.length !== nc; }).length;
+      if (ruins) S.avisosLeitura.push(ruins + ' linha(s) do arquivo com número de campos diferente do cabeçalho (possível quebra de linha ou ponto e vírgula no texto). Confira esses itens.');
+    }
+    S.analyzed = false; S.out = null; S.override = false; S.decisions = {}; S.evid = {};
+    var st = $('#stAnalista'); st.textContent = RAW.name + ' · ' + items.length + ' itens'; st.className = 'drop-state ok';
+    var meses = {}; items.forEach(function (it) { var k = (it.data || '').slice(0, 7); if (k) meses[k] = 1; });
+    var mk = Object.keys(meses).sort();
+    if (!$('#competencia').value && mk.length) $('#competencia').value = mk[mk.length - 1];
+    $('#btnAnalisar').disabled = false; $('#mapWrap').open = false;
+    msg(mk.length > 1 ? 'Há mais de um mês nos dados (' + mk.join(', ') + '). Confira a competência.' : 'Mapeamento aplicado. Clique em Analisar.', mk.length > 1);
+  }
+
+  function bindPick() {
+    $$('[data-pick]').forEach(function (b) { b.addEventListener('click', function () { $('#' + b.dataset.pick).click(); }); });
+    ['dropAnalista'].forEach(function (id) {
+      var d = $('#' + id), inp = $('input', d);
+      d.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); inp.click(); } });
+      d.addEventListener('dragover', function (e) { e.preventDefault(); d.classList.add('over'); });
+      d.addEventListener('dragleave', function () { d.classList.remove('over'); });
+      d.addEventListener('drop', function (e) {
+        e.preventDefault(); d.classList.remove('over');
+        if (e.dataTransfer.files[0]) { handleFile(inp.id, e.dataTransfer.files[0]); }
+      });
+    });
+    ['fileAnalista', 'fileMestre', 'fileSessao'].forEach(function (id) {
+      $('#' + id).addEventListener('change', function (e) { if (e.target.files[0]) handleFile(id, e.target.files[0]); e.target.value = ''; });
+    });
+  }
+
+  function decodeText(buf) {
+    try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); }
+    catch (e) { return new TextDecoder('windows-1252').decode(buf); }
+  }
+  function handleFile(id, file) {
+    var ehCsv = /\.(csv|txt)$/i.test(file.name);
+    if (id === 'fileAnalista' && !ehCsv && typeof XLSX === 'undefined') { msg('A biblioteca de planilhas não carregou. Verifique a conexão e recarregue a página.', true); return; }
+    readFile(file).then(function (buf) {
+      if (id === 'fileAnalista') {
+        if (ehCsv) RAW = { name: file.name, csvRows: IMP.parseCsv(decodeText(buf)), names: ['Arquivo CSV'] };
+        else { var wb = XLSX.read(buf, { type: 'array', cellDates: true }); RAW = { name: file.name, wb: wb, names: wb.SheetNames.slice() }; }
+        // escolhe a aba cujo cabeçalho casa com mais colunas obrigatórias
+        var pref = RAW.names[0], menor = 99;
+        RAW.names.forEach(function (n) {
+          var rows = getSheet(n).rows, falta = IMP.missingRequired(IMP.autoMap(rows[IMP.detectHeaderRow(rows)] || [])).length;
+          if (falta < menor) { menor = falta; pref = n; }
+        });
+        loadSheet(pref);
+        var falta = IMP.missingRequired(RAW.map);
+        if (!falta.length) { applyMapping(); msg('Colunas reconhecidas automaticamente. Confira o mapeamento e clique em Analisar.'); }
+        else msg('Não reconheci todas as colunas obrigatórias (' + falta.join(', ') + '). Ajuste o mapeamento abaixo.', true);
+      } else if (id === 'fileMestre') {
+        importMaster(decodeText(buf));
+      } else if (id === 'fileSessao') {
+        importSession(decodeText(buf));
+      }
+    }).catch(function (e) { msg('Não foi possível ler "' + file.name + '": ' + e.message, true); });
+  }
+
+  /* ---------------- tabela-mestre ---------------- */
+  function rebuildMaster() {
+    var m = { cnpj: {}, ncm: {}, linhas: S.master.linhas };
+    m.linhas.forEach(function (l) { var k = E.digits(l.chave); if (!k) return; (l.tipo === 'ncm' ? m.ncm : m.cnpj)[k] = l; });
+    S.master = m;
+    $('#mestreInfo').textContent = m.linhas.length ? m.linhas.length + ' regra(s) aprovada(s) na tabela.' : 'Nenhuma regra na tabela.';
+  }
+  function importMaster(txt) {
+    var linhas = txt.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    var out = [];
+    linhas.forEach(function (l, i) {
+      var p = l.split(';'); if (i === 0 && /tipo/i.test(p[0])) return;
+      var tipo = (p[0] || '').toLowerCase().trim(), cr = (p[2] || '').toLowerCase().trim();
+      if ((tipo === 'cnpj' || tipo === 'ncm') && (cr === 'sim' || cr === 'nao') && p[1]) out.push({ tipo: tipo, chave: p[1].trim(), credito: cr, nota: p[3] || '', aprovadoPor: p[4] || '', data: p[5] || '' });
+    });
+    S.master.linhas = out; rebuildMaster(); msg(out.length + ' regra(s) importada(s) para a tabela-mestre.');
+  }
+  function exportMaster() {
+    var t = 'tipo;chave;credito;nota;aprovado_por;data\n' + S.master.linhas.map(function (l) { return [l.tipo, l.chave, l.credito, (l.nota || '').replace(/;/g, ','), l.aprovadoPor || '', l.data || ''].join(';'); }).join('\n');
+    download('tabela-mestre.csv', new Blob(['﻿' + t], { type: 'text/csv;charset=utf-8' }));
+  }
+
+  /* ---------------- análise ---------------- */
+  function context() {
+    var fleet = {};
+    ($('#frota').value || '').split(/\r?\n/).forEach(function (l) {
+      var p = l.split(/[;,\t]/); if (p[0] && p[0].trim()) fleet[E.norm(p[0]).replace(/[^A-Z0-9]/g, '')] = (p[1] || 'caminhao').trim().toLowerCase();
+    });
+    var pk = JSON.parse(JSON.stringify(pack()));
+    pk.policy.valorUnitarioAlerta = parseFloat($('#polValor').value) || pk.policy.valorUnitarioAlerta;
+    pk.policy.vidaUtilMesesMin = parseFloat($('#polVida').value) || pk.policy.vidaUtilMesesMin;
+    var am = parseFloat($('#polAmostra').value); if (!isNaN(am)) pk.policy.amostraConcordancia = Math.max(0, Math.min(1, am / 100));
+    var pol = {}; $$('[data-pol]').forEach(function (s) { if (s.value) pol[s.dataset.pol] = s.value; });
+    return { pack: pk, periodo: $('#competencia').value || '', evid: S.evid, fleet: fleet, master: S.master, politica: pol, uf: ($('#ufCliente').value || '').trim().toUpperCase() };
+  }
+  // Política de crédito por natureza: o responsável pode sobrescrever o padrão do pacote sem editar a regra.
+  function renderPolitica(valores) {
+    var P = pack(), box = $('#polNatureza'), cur = valores || {};
+    if (!valores) $$('[data-pol]', box).forEach(function (s) { cur[s.dataset.pol] = s.value; });
+    box.innerHTML = Object.keys(P.natureza).filter(function (k) { return P.natureza[k].editavel; }).map(function (k) {
+      var n = P.natureza[k], padrao = n.credito === 'sim' ? 'credita' : n.credito === 'nao' ? 'não credita' : 'revisar';
+      return '<label>' + esc(n.label) + '<select data-pol="' + k + '"><option value="">Padrão da regra (' + padrao + ')</option>'
+        + '<option value="sim"' + (cur[k] === 'sim' ? ' selected' : '') + '>Credita</option><option value="nao"' + (cur[k] === 'nao' ? ' selected' : '') + '>Não credita</option></select></label>';
+    }).join('');
+  }
+  function politicaAtual() { var o = {}; $$('[data-pol]').forEach(function (s) { if (s.value) o[s.dataset.pol] = s.value; }); return o; }
+  function declarado() {
+    var v = $('#declarado').value.trim(); if (!v) return null; var n = toNum(v); return isNaN(n) ? null : n;
+  }
+
+  function analisar(force) {
+    if (!S.items.length) { msg('Carregue o relatório de entradas primeiro.', true); return; }
+    var pk = pack();
+    S.rec = E.reconcile(S.items, declarado(), pk.policy.toleranciaReconciliacao, pk);
+    S.avisos = (S.avisosLeitura || []).slice();
+    // duplicidade e CST em branco antes de qualquer análise
+    var sc = E.scan(S.items, pk);
+    var nd = Object.keys(sc.dupGeneral).length;
+    if (nd) S.avisos.push(nd + ' linha(s) com possível duplicidade (mesma chave/documento, base e quantidade).');
+    if (S.items.some(function (i) { return i.icmsCredito == null; })) S.avisos.push('O relatório não tem coluna de ICMS creditado: o crédito foi considerado pelo valor de ICMS escriturado em cada item (o CST não é avaliado). Se o sistema tiver o valor creditado, mapeie a coluna para mais precisão.');
+    var nsv = S.items.filter(function (i) { return pk.cfop[i.cfop] === 'servicoISS'; }).length;
+    if (nsv) S.avisos.push(nsv + ' item(ns) em CFOP 1.933 ou 2.933 tratados como serviço tributado pelo ISSQN: sem NCM e sem crédito de ICMS.');
+    var nout = S.items.filter(function (i) { return !pk.cfop[i.cfop]; }).length;
+    if (nout) S.avisos.push(nout + ' item(ns) com CFOP fora do pacote de regras: tratados como CFOP sem crédito esperado.');
+    S.runAt = nowIso();
+    renderReconc();
+    if (S.rec.status === 'parar' && !(force || S.override)) {
+      S.analyzed = false; $('#secResultados').hidden = true;
+      msg('Análise parada: o total dos itens não bate. Veja a reconciliação.', true); return;
+    }
+    S.out = aplicarDecisoes(E.analyze(S.items, context()));
+    S.analyzed = true; S.page = 0;
+    $('#secResultados').hidden = false;
+    populateNaturezas(); renderAll(); persist();
+    msg('Análise concluída com as regras v' + pk.version + '. Nada foi alterado no sistema contábil.');
+    $('#secPainel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function renderReconc() {
+    var s = $('#secReconc'); s.hidden = false;
+    var r = S.rec, h = '';
+    var cls = r.status === 'ok' ? 'ok' : r.status === 'parar' ? 'stop' : 'warn';
+    var tit = r.status === 'ok' ? 'Os totais batem.' : r.status === 'parar' ? 'Os totais não batem. A análise está em outra base.' : 'Sem base para reconciliar.';
+    h += '<div class="status-box ' + cls + '"><strong>' + tit + '</strong>';
+    if (r.status === 'sem-base') h += '<br>Informe o total de ICMS creditado no sistema (Cadastros de apoio) para conferir o total dos itens.';
+    if (r.status === 'parar') h += '<br>Confira se a planilha é da mesma empresa e do mesmo período do fechamento antes de seguir. <button class="btn small" id="btnForcar" type="button">Analisar mesmo assim</button>';
+    h += '</div>';
+    if (r.checks.length) {
+      h += '<table class="checks"><thead><tr><th>Conferência</th><th class="num">Esperado</th><th class="num">Itens</th><th>Resultado</th></tr></thead><tbody>';
+      r.checks.forEach(function (c) {
+        var money = c.nome.indexOf('Quantidade') === -1;
+        h += '<tr><td>' + esc(c.nome) + '</td><td class="num">' + (money ? brl(c.esperado) : num(c.esperado, 0)) + '</td><td class="num">' + (money ? brl(c.obtido) : num(c.obtido, 0)) + '</td><td><span class="tag ' + (c.ok ? 't-conc' : 't-maior') + '">' + (c.ok ? 'Bate' : 'Não bate') + '</span></td></tr>';
+      });
+      h += '</tbody></table>';
+    }
+    if (S.avisos.length) h += '<div class="status-box warn" style="margin-top:12px"><strong>Avisos</strong><ul>' + S.avisos.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul></div>';
+    $('#reconc').innerHTML = h;
+    var b = $('#btnForcar'); if (b) b.addEventListener('click', function () { S.override = true; analisar(true); });
+  }
+
+  /* ---------------- renderização ---------------- */
+  function populateNaturezas() {
+    var set = {}; S.out.rows.forEach(function (r) { set[r.res.natureza] = 1; });
+    var P = pack(), sel = $('#fNatureza'), cur = sel.value;
+    sel.innerHTML = '<option value="">Todos</option>' + Object.keys(set).sort(function (a, b) { return String((P.natureza[a] || {}).label || a).localeCompare(String((P.natureza[b] || {}).label || b), 'pt-BR'); }).map(function (b) { return '<option value="' + b + '">' + esc((P.natureza[b] || {}).label || b) + '</option>'; }).join('');
+    sel.value = cur;
+  }
+  function renderAll() { renderPainel(); renderItens(); renderPend(); renderParecer(); }
+
+  function aplicarDecisoes(out) {
+    out.rows.forEach(function (r) {
+      var d = S.decisions[r.item.id]; if (!d) return;
+      r.cmp.grupoOrig = r.cmp.grupo; r.cmp.valorOrig = r.cmp.valor;
+      var estornar = d.credito === false && r.cmp.creditou;
+      r.cmp.grupo = 'revisado'; r.cmp.valor = estornar ? r.cmp.escriturado : 0; r.cmp.score = 0; r.cmp.exigeRevisaoHumana = false;
+      r.cmp.nota = (estornar ? 'Crédito reprovado com ICMS escriturado: verificar o estorno. ' : '') + 'Decisão de ' + d.por + '.';
+      r.res.decisaoHumana = d.acao === 'reprovar' ? 'crédito reprovado' : 'aprovada';
+    });
+    return out;
+  }
+  function decTxt(d) { return !d ? '' : d.acao === 'reprovar' ? 'Crédito reprovado' : 'Revisão aprovada'; }
+  function sum() { return E.summarize(S.out.rows); }
+  function gateInfo() {
+    var abertos = { maior: 0, semDecisao: 0 }, vm = 0, vs = 0;
+    S.out.rows.forEach(function (r) {
+      if ((r.cmp.grupo === 'maior' || r.cmp.grupo === 'semDecisao') && !S.decisions[r.item.id]) { abertos[r.cmp.grupo]++; if (r.cmp.grupo === 'maior') vm += r.cmp.valor; else vs += r.cmp.valor; }
+    });
+    var bloq = [];
+    if (S.rec && S.rec.status === 'parar') bloq.push('Os totais não batem' + (S.override ? ' (liberado manualmente: confira)' : '') + '.');
+    if (abertos.maior) bloq.push(abertos.maior + ' item(ns) de crédito a maior sem decisão humana (' + brl(vm) + ' com risco de glosa).');
+    if (abertos.semDecisao) bloq.push(abertos.semDecisao + ' item(ns) a verificar: falta evidência' + (vs ? ' (' + brl(vs) + ' de ICMS em jogo).' : ' (o relatório não traz valor de ICMS nesses itens; confira se há crédito a lançar ou apenas informe a evidência).'));
+    return { liberado: bloq.length === 0, bloq: bloq };
+  }
+  function renderPainel() {
+    var gi = gateInfo();
+    $('#gate').innerHTML = '<div class="gate ' + (gi.liberado ? 'go' : 'hold') + '"><strong>' + (gi.liberado ? 'Validação concluída: pode seguir para o fechamento do ICMS.' : 'Ainda não liberado para o fechamento do ICMS.') + '</strong>'
+      + (gi.liberado ? '<br><span class="hint">Corrija no sistema o que foi recomendado e registre a decisão de cada divergência.</span>' : '<ul>' + gi.bloq.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul><span class="hint">Resolva registrando a evidência e a decisão humana de cada item, ou ajuste a reclassificação no sistema e suba o relatório de novo.</span>') + '</div>';
+    var s = sum(), g = s.grupos, tot = s.itens || 1, h = '';
+    h += '<div class="kpi k-tot"><b>' + s.itens + '</b><span>itens analisados · ' + brl(s.total) + '</span></div>';
+    h += '<div class="kpi k-conc"><b>' + (s.concordanciaPct * 100).toFixed(1).replace('.', ',') + '%</b><span>verificado pela ferramenta · ' + g.concordancia[0] + ' itens</span></div>';
+    h += '<div class="kpi k-conc"><b>' + g.revisado[0] + '</b><span>verificado após revisão · decisão manual</span></div>';
+    ['maior', 'menor', 'semDecisao'].forEach(function (k) {
+      h += '<div class="kpi ' + GRUPOS[k].k + '"><b>' + brl(g[k][1]) + '</b><span>' + GRUPOS[k].nome.toLowerCase() + ' · ' + g[k][0] + ' itens · ' + GRUPOS[k].desc.toLowerCase() + '</span></div>';
+    });
+    $('#kpis').innerHTML = h;
+    $('#barGrupos').innerHTML = ['concordancia', 'revisado', 'semDecisao', 'menor', 'maior'].map(function (k) { return '<i class="' + GRUPOS[k].cor + '" style="width:' + (g[k][0] / tot * 100) + '%"></i>'; }).join('');
+    $('#legendGrupos').innerHTML = ['concordancia', 'revisado', 'semDecisao', 'menor', 'maior'].map(function (k) { return '<span><i class="' + GRUPOS[k].cor + '"></i>' + GRUPOS[k].nome + ' (' + g[k][0] + ')</span>'; }).join('');
+    var ndec = Object.keys(S.decisions).length;
+    $('#metaRun').textContent = (S.runAt ? new Date(S.runAt).toLocaleString('pt-BR') : '') + ' · ' + ndec + ' decisão(ões) humana(s) registrada(s) · amostra de ' + S.out.amostraIds.length + ' concordância(s) para teste da regra.';
+  }
+
+  function hasEvid(id) { var e = S.evid[id]; return !!(e && (e.placa || e.uso || e.vidaUtil)); }
+  function evTxt(e) { e = e || {}; var a = []; if (e.placa) a.push('placa ' + e.placa); if (e.uso) a.push('destino ' + e.uso); if (e.vidaUtil) a.push('vida útil ' + e.vidaUtil + ' meses'); return a.length ? a.join(', ') : '(nada informado)'; }
+  function recTxt(res) { return res.credit === true ? 'Credita' : res.credit === false ? 'Sem crédito' : 'Revisar'; }
+  function responsavel() { return $('#responsavel').value.trim(); }
+  function logAdd(row, evidencia, recomendacao, decisao, just) {
+    S.log.push({ quando: nowIso(), por: responsavel(), id: row.item.id, doc: row.item.doc, descricao: row.item.descricao, evidencia: evidencia, recomendacao: recomendacao, decisao: decisao, just: just || '', versaoRegra: pack().version });
+  }
+  function filtered() {
+    var g = $('#fGrupo').value, b = $('#fNatureza').value, sit = $('#fSit').value, q = E.norm($('#fBusca').value);
+    var rows = S.out.rows.filter(function (r) {
+      if (g === 'amostra') { if (!r.amostra) return false; }
+      else if (['maior', 'menor', 'semDecisao', 'concordancia'].indexOf(g) !== -1 && r.cmp.grupo !== g) return false;
+      if (b && r.res.natureza !== b) return false;
+      var dec = !!S.decisions[r.item.id];
+      if (sit === 'sem' && dec) return false;
+      if (sit === 'aprovado' && !(dec && S.decisions[r.item.id].acao !== 'reprovar')) return false;
+      if (sit === 'reprovado' && !(dec && S.decisions[r.item.id].acao === 'reprovar')) return false;
+      if (q) { var t = E.norm([r.item.fornecedor, r.item.descricao, r.item.ncm, r.item.doc, r.item.cnpj].join(' ')); if (t.indexOf(q) === -1) return false; }
+      return true;
+    });
+    rows.sort(function (a, b) { return b.cmp.score - a.cmp.score || b.cmp.valor - a.cmp.valor || b.item.vtotal - a.item.vtotal; });
+    return rows;
+  }
+
+  function statusLabel(res) { return res.credit === true ? '<span class="v-cred">Credita</span>' : res.credit === false ? '<span class="v-no">Sem crédito</span>' : '<span class="v-rev">🔎 Revisar</span>'; }
+
+  function renderItens() {
+    var P = pack(), rows = filtered(), pages = Math.max(1, Math.ceil(rows.length / S.pageSize));
+    if (S.page >= pages) S.page = pages - 1;
+    var slice = rows.slice(S.page * S.pageSize, (S.page + 1) * S.pageSize), h = '';
+    slice.forEach(function (r, i) {
+      var it = r.item, g = GRUPOS[r.cmp.grupo], d = S.decisions[it.id], rank = S.page * S.pageSize + i + 1;
+      h += '<tr class="main" data-id="' + it.id + '" tabindex="0"><td>' + rank + '</td>'
+        + '<td><span class="tag ' + g.tag + '">' + g.nome + '</span>' + (r.amostra ? ' <span class="tag t-amostra">amostra</span>' : '') + (r.cmp.exigeRevisaoHumana ? '<span class="sub">revisão humana obrigatória</span>' : '') + '</td>'
+        + '<td>' + esc(it.doc) + '<span class="sub">CFOP ' + esc(it.cfop) + ' · ' + esc(it.data) + '</span></td>'
+        + '<td class="desc">' + esc(it.descricao) + '<span class="sub">' + esc(it.fornecedor || '') + ' · NCM ' + esc(it.ncm) + '</span></td>'
+        + '<td class="num">' + brl(it.vtotal) + '</td><td>' + esc(it.cstAtual || '—') + '<span class="sub">ICMS creditado ' + brl(r.cmp.escriturado) + (r.cmp.inferido && r.cmp.creditou ? ' (pelo valor)' : '') + '</span></td>'
+        + '<td>' + statusLabel(r.res) + '<span class="sub">' + esc(r.res.naturezaLabel) + '</span>'
+        + (r.res.decisaoHumana ? '<span class="sub"><b>Revisão ' + r.res.decisaoHumana + '</b>' : '') + '</span></td>'
+        + '<td class="num">' + (r.cmp.valor ? brl(r.cmp.valor) : '—') + '</td>'
+        + '<td>' + (d ? '<span class="tag ' + (d.acao === 'reprovar' ? 't-maior' : 't-conc') + '">' + decTxt(d) + '</span><span class="sub">' + esc(d.por) + '</span>' : hasEvid(it.id) ? '<span class="tag t-sem">evidência informada</span>' : '—') + '</td></tr>';
+      if (S.open[it.id]) h += '<tr class="det"><td colspan="9">' + detalhe(r) + '</td></tr>';
+    });
+    if (!slice.length) h = '<tr><td colspan="9" class="empty">Nenhum item neste filtro.</td></tr>';
+    $('#tabela tbody').innerHTML = h;
+    $('#fCount').textContent = rows.length + ' item(ns) · ' + brl(rows.reduce(function (a, r) { return a + r.cmp.valor; }, 0)) + ' em jogo';
+    $('#pgInfo').textContent = 'Página ' + (S.page + 1) + ' de ' + pages;
+    $('#pgPrev').disabled = S.page === 0; $('#pgNext').disabled = S.page >= pages - 1;
+  }
+
+  function detalhe(r) {
+    var P = pack(), it = r.item, ev = S.evid[it.id] || {}, d = S.decisions[it.id], h = '<div class="detgrid">';
+    h += '<div><h4>Por que a ferramenta decidiu assim</h4><p>' + esc(r.res.reason) + '</p>'
+      + '<p class="base">Natureza: ' + esc(r.res.naturezaLabel) + ' (CFOP ' + esc(it.cfop) + ')</p>'
+      + r.res.rules.map(function (id) { var ru = P.rules[id]; return ru ? '<p class="base"><b>' + id + ' · ' + esc(ru.camada) + '.</b> Base: ' + esc(ru.base) + '</p>' : ''; }).join('')
+      + '<p class="base">Regras v' + P.version + (r.res.evidenceLevel ? ' · vínculo: ' + (r.res.evidenceLevel === 'prova' ? 'prova (placa cadastrada)' : 'presunção (sem placa)') : '') + '</p>';
+    h += '</div><div><h4>Alertas e evidência pendente</h4>';
+    h += r.res.alerts.length ? r.res.alerts.map(function (a) { return '<div class="alert' + (['COMPONENTE_MAIOR', 'VALOR_ALTO', 'ST'].indexOf(a.code) !== -1 ? ' soft' : '') + '">' + esc(a.text) + '</div>'; }).join('') : '<p class="base">Sem alertas.</p>';
+    h += r.res.pend.length ? '<ul>' + r.res.pend.map(function (c) { return '<li>' + esc(P.evidences[c] || c) + '</li>'; }).join('') + '</ul>' : '';
+    if (r.cmp.nota) h += '<p class="base">' + esc(r.cmp.nota) + '</p>';
+    h += '<p class="base">ICMS escriturado ' + brl(r.cmp.escriturado) + (r.cmp.inferido ? ' (pelo valor de ICMS do item)' : '') + ' · ICMS do item ' + brl(r.cmp.potencial) + '</p></div>';
+    h += '<div class="evform" data-id="' + it.id + '"><h4>Evidência e decisão</h4>'
+      + '<label>Placa <input data-ev="placa" value="' + esc(ev.placa || '') + '" placeholder="ABC1D23"></label>'
+      + '<label>Destino confirmado <select data-ev="uso"><option value="">Não informado</option>'
+      + [['ativo', 'Ativo Imobilizado'], ['passeio', 'Carro de passeio'], ['energia', 'Energia Elétrica'], ['frota', 'Peças e Serviços - frota'], ['adm', 'Produtos e Serviços - Administrativo']].map(function (o) { return '<option value="' + o[0] + '"' + (ev.uso === o[0] ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select></label>'
+      + '<label>Vida útil (meses) <input data-ev="vidaUtil" type="number" min="0" step="1" value="' + esc(ev.vidaUtil || '') + '"></label>'
+      + '<label>Justificativa <textarea data-ev="just" rows="2">' + esc(d ? d.just || '' : '') + '</textarea></label>'
+      + '<div class="row"><button class="btn small primary" data-act="aprovar" type="button">Aprovar revisão</button>'
+      + '<button class="btn small" data-act="reprovar" type="button">Reprovar crédito</button>'
+      + (d ? '<button class="btn small ghost" data-act="desfazer" type="button">Desfazer decisão</button>' : '') + '</div>'
+      + '</div></div>';
+    return h;
+  }
+
+  function readForm(box) {
+    var o = {}; $$('[data-ev]', box).forEach(function (el) { o[el.dataset.ev] = el.value.trim(); }); return o;
+  }
+  function onTableClick(e) {
+    var btn = e.target.closest('[data-act]');
+    if (btn) {
+      var box = btn.closest('.evform'), id = +box.dataset.id, f = readForm(box), act = btn.dataset.act;
+      var row = S.out.rows.filter(function (r) { return r.item.id === id; })[0], dAntes = S.decisions[id];
+      if (!responsavel()) { msg('Informe o responsável no topo da tela antes de registrar qualquer alteração.', true); $('#responsavel').focus(); return; }
+      store('recl:responsavel', responsavel());
+      if (act === 'desfazer') {
+        delete S.decisions[id];
+        logAdd(row, evTxt(S.evid[id]), 'Recomendação: ' + recTxt(row.res), 'Decisão desfeita (' + decTxt(dAntes) + ')', f.just);
+        rerun(); msg('Decisão desfeita.'); return;
+      }
+      var evNovo = { placa: f.placa || '', uso: f.uso || '', vidaUtil: f.vidaUtil || '' }, recAntes = recTxt(row.res);
+      if (evTxt(evNovo) !== evTxt(S.evid[id])) { S.evid[id] = evNovo; S.out = E.analyze(S.items, context()); row = S.out.rows.filter(function (r) { return r.item.id === id; })[0]; }
+      var reprovar = act === 'reprovar';
+      var exigeJust = reprovar ? row.res.credit !== false : row.res.credit === null;
+      if (exigeJust && !f.just) { msg(reprovar ? 'A ferramenta não recomenda "Sem crédito" para este item (' + recTxt(row.res) + '). Escreva a justificativa para reprovar o crédito.' : 'A ferramenta está sem recomendação para este item (Revisar). Escreva a justificativa da revisão.', true); return; }
+      var grupoOrig = row.cmp.grupoOrig || row.cmp.grupo, valorOrig = row.cmp.valorOrig != null ? row.cmp.valorOrig : row.cmp.valor;
+      S.decisions[id] = { acao: reprovar ? 'reprovar' : 'aprovar', credito: reprovar ? false : null, por: responsavel(), quando: nowIso(), versaoRegra: pack().version, just: f.just, ferramenta: row.res.status, grupo: grupoOrig, valor: valorOrig };
+      logAdd(row, evTxt(evNovo), 'Recomendação: ' + recAntes + ' → ' + recTxt(row.res), (dAntes ? 'Nova decisão: ' : '') + decTxt(S.decisions[id]), f.just);
+      rerun(); msg(decTxt(S.decisions[id]) + ' (' + responsavel() + ').');
+      return;
+    }
+    var tr = e.target.closest('tr.main'); if (!tr || e.target.closest('input,select,textarea,button')) return;
+    var id2 = +tr.dataset.id; S.open[id2] = !S.open[id2]; renderItens();
+  }
+  function rerun() {
+    var open = S.open; S.out = aplicarDecisoes(E.analyze(S.items, context())); S.open = open; populateNaturezas(); renderAll(); persist();
+  }
+
+  // Totais por chave (natureza ou CFOP): o que está escriturado e o que está em jogo.
+  function quadro(chaveFn, rotuloFn) {
+    var m = {};
+    S.out.rows.forEach(function (r) {
+      var k = chaveFn(r), x = m[k] = m[k] || { itens: 0, valor: 0, esc: 0, jogo: 0, maior: 0, menor: 0, sem: 0 };
+      x.itens++; x.valor += r.item.vtotal; x.esc += r.cmp.escriturado;
+      if (r.cmp.grupo !== 'concordancia') x.jogo += r.cmp.valor;
+      if (r.cmp.grupo === 'maior') x.maior++; else if (r.cmp.grupo === 'menor') x.menor++; else if (r.cmp.grupo === 'semDecisao') x.sem++;
+    });
+    return Object.keys(m).sort().map(function (k) { var x = m[k]; return { chave: k, rotulo: rotuloFn(k), itens: x.itens, valor: E.round2(x.valor), esc: E.round2(x.esc), jogo: E.round2(x.jogo), maior: x.maior, menor: x.menor, sem: x.sem }; });
+  }
+  function renderPend() {
+    var P = pack(), list = E.pendenciasPorFornecedor(S.out.rows, P);
+    var h = '<h2>Pendências de documentação por fornecedor</h2><p class="hint">Use esta lista para pedir placa, ordem de serviço e comprovação de uso de uma vez só por fornecedor.</p>';
+    if (!list.length) h += '<p class="empty">Nenhuma pendência.</p>';
+    else h += '<div class="tablewrap"><table><thead><tr><th>Fornecedor</th><th class="num">Itens</th><th class="num">Valor</th><th>O que falta</th><th>Notas</th></tr></thead><tbody>'
+      + list.map(function (f) { return '<tr><td>' + esc(f.fornecedor) + '<span class="sub">' + esc(f.cnpj) + '</span></td><td class="num">' + f.itens + '</td><td class="num">' + brl(f.valor) + '</td><td>' + f.evidencias.map(function (e) { return esc(e.texto) + ' (' + e.itens + ')'; }).join('<br>') + '</td><td>' + esc(f.docs.slice(0, 6).join(', ')) + (f.docs.length > 6 ? '…' : '') + '</td></tr>'; }).join('')
+      + '</tbody></table></div><div class="row actions"><button class="btn" id="btnPendCsv" type="button">Exportar pendências (CSV)</button></div>';
+    $('#tPend').innerHTML = h;
+    var b = $('#btnPendCsv'); if (b) b.addEventListener('click', function () {
+      csv('pendencias-por-fornecedor.csv', [['Fornecedor', 'CNPJ', 'Itens', 'Valor', 'O que falta', 'Notas']].concat(list.map(function (f) { return [f.fornecedor, f.cnpj, f.itens, f.valor, f.evidencias.map(function (e) { return e.texto + ' (' + e.itens + ')'; }).join(' | '), f.docs.join(' ')]; })));
+    });
+  }
+
+  var LIVRO_GRUPOS = [
+    { nome: 'CIAP 1.604', cfops: ['1604'] },
+    { nome: 'Insumos 1.126 e 2.126', cfops: ['1126', '2126'] },
+    { nome: 'Energia elétrica 1.254 e 2.254', cfops: ['1254', '2254'] },
+    { nome: 'Uso e consumo 1.556 e 2.556', cfops: ['1556', '2556'] },
+    { nome: 'Uso e consumo ST 1.407 e 2.407', cfops: ['1407', '2407'] },
+    { nome: 'Combustível 1.653 e 2.653', cfops: ['1653', '2653'] }
+  ];
+  function fmtCfop(c) { return c.length === 4 ? c[0] + '.' + c.slice(1) : c; }
+  function livro() {
+    var por = {}, total = 0;
+    S.items.forEach(function (it) { var c = it.cfop || '(sem CFOP)', v = Math.max(0, it.vtotal || 0); por[c] = (por[c] || 0) + v; total += v; });
+    var listados = {}; LIVRO_GRUPOS.forEach(function (g) { g.cfops.forEach(function (c) { listados[c] = true; }); });
+    var linhasCfop = Object.keys(listados).sort().filter(function (c) { return por[c] !== undefined; }).map(function (c) { return [fmtCfop(c), por[c]]; });
+    var grupos = LIVRO_GRUPOS.map(function (g) { return [g.nome, g.cfops.reduce(function (a, c) { return a + (por[c] || 0); }, 0)]; });
+    var outros = total - Object.keys(listados).reduce(function (a, c) { return a + (por[c] || 0); }, 0);
+    return { linhasCfop: linhasCfop, grupos: grupos, outros: outros, total: total };
+  }
+  function itensRevCfop() { return S.out.rows.filter(function (r) { return r.cmp.grupo === 'menor'; }).sort(function (a, b) { return Math.max(0, b.item.vtotal || 0) - Math.max(0, a.item.vtotal || 0); }); }
+  function revCfopHtml() {
+    var rows = itensRevCfop(), tot = rows.reduce(function (a, r) { return a + Math.max(0, r.item.vtotal || 0); }, 0), icms = rows.reduce(function (a, r) { return a + (r.cmp.valor || 0); }, 0), CAP = 100;
+    var h = '<div class="revcfop-wrap"><h3>Revisar CFOP (possível insumo)</h3>';
+    if (!rows.length) return h + '<p class="hint">Nenhum item nesta situação.</p></div>';
+    h += '<p class="hint">Itens lançados em uso e consumo que parecem insumo: confirmar o CFOP. A conferência do crédito de PIS/COFINS é feita fora desta ferramenta.</p>'
+      + '<table class="livro"><thead><tr><th>Nota</th><th>Fornecedor</th><th>Descrição</th><th>CFOP</th><th class="r">Valor contábil</th><th>Motivo</th></tr></thead><tbody>'
+      + rows.slice(0, CAP).map(function (r) { var it = r.item; return '<tr><td>' + esc(it.doc) + '</td><td>' + esc((it.fornecedor || '').slice(0, 40)) + '</td><td>' + esc((it.descricao || '').slice(0, 70)) + '</td><td>' + esc(fmtCfop(it.cfop || '')) + '</td><td class="r">' + brl(Math.max(0, it.vtotal || 0)) + '</td><td>' + esc(r.res.reason || r.res.naturezaLabel || '') + '</td></tr>'; }).join('')
+      + '<tr class="tot"><td colspan="4">Total (' + rows.length + ' ite' + (rows.length === 1 ? 'm' : 'ns') + ')</td><td class="r">' + brl(tot) + '</td><td></td></tr></tbody></table>'
+      + (rows.length > CAP ? '<p class="hint">Mostrando os ' + CAP + ' de maior valor; o total considera todos os itens.</p>' : '')
+      + (icms ? '' : '<p class="hint">O relatório não traz valor de ICMS nesses itens, por isso o ICMS em jogo não pôde ser calculado.</p>')
+      + '</div>';
+    return h;
+  }
+  function revCfopTexto() {
+    var rows = itensRevCfop(), T = ['Revisar CFOP (possível insumo): ' + rows.length + ' item(ns) lançados em uso e consumo que parecem insumo; confirmar o CFOP.'];
+    rows.slice(0, 20).forEach(function (r) { T.push('  NF ' + r.item.doc + ' · ' + (r.item.descricao || '').slice(0, 50) + ' · CFOP ' + fmtCfop(r.item.cfop || '') + ' · ' + brl(Math.max(0, r.item.vtotal || 0))); });
+    if (rows.length > 20) T.push('  (mais ' + (rows.length - 20) + ' item(ns) na tela)');
+    return T.join('\n');
+  }
+  function livroHtml() {
+    var L = livro();
+    function tab(titulo, cab, linhas, outros, total) {
+      return '<table class="livro"><thead><tr><th colspan="2">' + titulo + '</th></tr><tr><th>' + cab + '</th><th class="r">Valores contábeis</th></tr></thead><tbody>'
+        + linhas.map(function (l) { return '<tr><td>' + esc(l[0]) + '</td><td class="r">' + brl(l[1]) + '</td></tr>'; }).join('')
+        + '<tr><td>Outros CFOPs</td><td class="r">' + brl(outros) + '</td></tr>'
+        + '<tr class="tot"><td>Total geral</td><td class="r">' + brl(total) + '</td></tr></tbody></table>';
+    }
+    return '<div class="livro-wrap"><h3>Livro por CFOP (valor contábil)</h3>'
+      + (gateInfo().liberado ? '' : '<p class="hint">Validação ainda não concluída.</p>')
+      + '<div class="livro-cols">' + tab('Por CFOP', 'CFOP', L.linhasCfop, L.outros, L.total) + tab('Por grupo', 'Grupo', L.grupos, L.outros, L.total) + '</div>'
+      + '<p class="hint">Valor contábil = valor do item menos o desconto. “Outros CFOPs” reúne os CFOPs que não estão listados.</p></div>';
+  }
+  function livroTexto() {
+    var L = livro(), T = [];
+    T.push('Livro por CFOP (valor contábil)' + (gateInfo().liberado ? '' : ' · validação ainda não concluída'));
+    T.push('Por CFOP:'); L.linhasCfop.forEach(function (l) { T.push('  ' + l[0] + ': ' + brl(l[1])); });
+    T.push('Por grupo:'); L.grupos.forEach(function (l) { T.push('  ' + l[0] + ': ' + brl(l[1])); });
+    T.push('  Outros CFOPs: ' + brl(L.outros)); T.push('  Total geral: ' + brl(L.total));
+    return T.join('\n');
+  }
+  function parecerTexto(comLivro) {
+    var P = pack(), s = sum(), g = s.grupos, rec = S.rec;
+    var cli = $('#cliente').value || '(cliente não informado)', comp = $('#competencia').value || '(competência não informada)', resp = responsavel() || '(responsável não informado)';
+    var L = [];
+    L.push('PARECER DE VALIDAÇÃO GERENCIAL DAS RECLASSIFICAÇÕES · LIBERAÇÃO DO ICMS');
+    L.push('Cliente: ' + cli + ' · Competência: ' + comp + ' · Responsável: ' + resp);
+    L.push('Gerado em ' + new Date().toLocaleString('pt-BR') + '.');
+    L.push('');
+    var gi = gateInfo();
+    L.push('Situação: ' + (gi.liberado ? 'LIBERADO para o fechamento do ICMS.' : 'NÃO LIBERADO. ' + gi.bloq.join(' ')));
+    L.push('');
+    L.push('1. Base: ' + s.itens + ' itens, ' + brl(s.total) + ', ICMS creditado no sistema de ' + brl(s.creditoEscriturado) + (rec.totais.inferido ? ' (considerado pelo valor de ICMS do item, pois o relatório não traz o valor creditado)' : '') + '. Reconciliação: ' + (rec.status === 'ok' ? 'totais conferidos.' : rec.status === 'parar' ? 'NÃO BATEU' + (S.override ? ' (análise liberada manualmente).' : '.') : 'sem base para reconciliar.'));
+    L.push('2. Verificado pela ferramenta (sistema e regras batem): ' + (s.concordanciaPct * 100).toFixed(1).replace('.', ',') + '% (' + g.concordancia[0] + ' itens).');
+    L.push('3. Revisar CFOP (possível insumo): ' + g.menor[0] + ' itens, ' + brl(g.menor[1]) + ' de ICMS em jogo.');
+    L.push('4. Crédito a maior (risco de glosa, revisão humana obrigatória): ' + g.maior[0] + ' itens, ' + brl(g.maior[1]) + ' de ICMS.');
+    L.push('   Verificado após revisão (decisão manual): ' + g.revisado[0] + ' itens.');
+    L.push('5. A verificar (falta evidência ou norma estadual): ' + g.semDecisao[0] + ' itens, ' + brl(g.semDecisao[1]) + ' de ICMS em jogo.');
+    var top = S.out.rows.filter(function (r) { return r.cmp.grupo !== 'concordancia'; }).sort(function (a, b) { return b.cmp.score - a.cmp.score; }).slice(0, 8);
+    if (top.length) { L.push(''); L.push('Maiores valores em jogo:'); top.forEach(function (r, i) { L.push('  ' + (i + 1) + '. NF ' + r.item.doc + ' · ' + r.item.descricao.slice(0, 50) + ' · ' + GRUPOS[r.cmp.grupo].nome + ' · ' + brl(r.cmp.valor)); }); }
+    if (S.avisos.length) { L.push(''); L.push('Avisos: ' + S.avisos.join(' ')); }
+    L.push(''); L.push('Amostra de teste da regra: ' + S.out.amostraIds.length + ' concordância(s) sorteada(s) para conferência.');
+    var dec = Object.keys(S.decisions); L.push('Decisões humanas registradas: ' + dec.length + '; alterações manuais na trilha de auditoria: ' + S.log.length + '.');
+    if (comLivro !== false) { L.push(''); L.push(revCfopTexto()); L.push(''); L.push(livroTexto()); }
+    L.push(''); L.push('Limites: a ferramenta apoia a decisão e não substitui o contador ou o tributarista responsável. A legislação está em transição para o IBS e a CBS; confirme a vigência na data da análise. A ferramenta não altera o sistema contábil.');
+    return L.join('\n');
+  }
+
+  function renderParecer() {
+    var P = pack();
+    var h = '<div class="parecer"><h2>Parecer curto para o fechamento</h2><pre id="parecerPre">' + esc(parecerTexto(false)) + '</pre>' + revCfopHtml() + livroHtml()
+      + '<div class="row actions"><button class="btn" id="btnCopiar" type="button">Copiar texto</button></div>'
+      + '<h3>Trilha de auditoria</h3><p class="hint">Todas as alterações manuais: quem fez, quando, o que mudou (antes e depois) e com qual versão de regra.</p>';
+    if (!S.log.length) h += '<p class="empty">Nenhuma alteração manual registrada.</p>';
+    else h += '<div class="tablewrap"><table><thead><tr><th>Quando</th><th>Quem</th><th>Item</th><th>Evidência informada</th><th>Recomendação da ferramenta</th><th>Decisão</th><th>Justificativa</th><th>Regra</th></tr></thead><tbody>'
+      + S.log.slice().reverse().map(function (x) { return '<tr><td>' + new Date(x.quando).toLocaleString('pt-BR') + '</td><td>' + esc(x.por) + '</td><td>NF ' + esc(x.doc) + ' · ' + esc((x.descricao || '').slice(0, 40)) + '</td><td>' + esc(x.evidencia) + '</td><td>' + esc(x.recomendacao) + '</td><td>' + esc(x.decisao) + '</td><td>' + esc(x.just || '') + '</td><td>v' + esc(x.versaoRegra) + '</td></tr>'; }).join('')
+      + '</tbody></table></div><div class="row actions"><button class="btn" id="btnLogCsv" type="button">Exportar trilha (CSV)</button><button class="btn" id="btnLogXlsx" type="button">Exportar trilha (.xlsx)</button></div>';
+    h += '<p class="base" style="margin-top:12px">Regras do pacote v' + P.version + ': ' + Object.keys(P.rules).length + ' regras com dono, data e base legal. Alterar uma regra gera nova versão; a anterior nunca é sobrescrita.</p></div>';
+    $('#tParecer').innerHTML = h;
+    var cab = '<h2>Parecer de validação · liberação do ICMS</h2><p><b>Cliente:</b> ' + esc($('#cliente').value || '(não informado)') + ' · <b>Competência:</b> ' + esc($('#competencia').value || '(não informada)') + ' · <b>Responsável:</b> ' + esc(responsavel() || '(não informado)') + '</p>';
+    $('#printCab').innerHTML = cab;
+    $('#printRevCfop').innerHTML = revCfopHtml();
+    $('#printLivro').innerHTML = livroHtml();
+    var linhasTab = S.log.slice().reverse().map(function (x) { return '<tr><td>' + new Date(x.quando).toLocaleString('pt-BR') + '</td><td>' + esc(x.por) + '</td><td>NF ' + esc(x.doc) + ' · ' + esc((x.descricao || '').slice(0, 40)) + '</td><td>' + esc(x.evidencia) + '</td><td>' + esc(x.recomendacao) + '</td><td>' + esc(x.decisao) + '</td><td>' + esc(x.just || '') + '</td></tr>'; }).join('');
+    $('#printTrilha').innerHTML = '<h2>Trilha de auditoria</h2>' + (S.log.length ? '<div class="tablewrap"><table><thead><tr><th>Quando</th><th>Quem</th><th>Item</th><th>Evidência informada</th><th>Recomendação da ferramenta</th><th>Decisão</th><th>Justificativa</th></tr></thead><tbody>' + linhasTab + '</tbody></table></div><p class="base">Regras v' + P.version + '.</p>' : '<p class="empty">Nenhuma alteração manual registrada.</p>');
+    var bc = $('#btnLogCsv'); if (bc) bc.addEventListener('click', function () { csv('trilha-auditoria-' + ($('#competencia').value || 'periodo') + '.csv', linhasLog()); });
+    var bx = $('#btnLogXlsx'); if (bx) bx.addEventListener('click', function () {
+      if (typeof XLSX === 'undefined') { msg('A biblioteca de planilhas não carregou.', true); return; }
+      var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(linhasLog()), 'Trilha'); XLSX.writeFile(wb, 'trilha-auditoria-' + ($('#competencia').value || 'periodo') + '.xlsx');
+    });
+    var b = $('#btnCopiar'); if (b) b.addEventListener('click', function () { try { navigator.clipboard.writeText(parecerTexto(true)); msg('Parecer copiado.'); } catch (e) { msg('Não foi possível copiar. Selecione o texto manualmente.', true); } });
+  }
+
+  /* ---------------- exportações ---------------- */
+  function download(name, blob) {
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+  function csv(name, rows) {
+    var t = rows.map(function (r) { return r.map(function (c) { var s = String(c == null ? '' : c); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }).join(';'); }).join('\n');
+    download(name, new Blob(['﻿' + t], { type: 'text/csv;charset=utf-8' }));
+  }
+  function linhasLog() {
+    return [['Quando', 'Quem', 'Doc', 'Item', 'Evidência informada', 'Recomendação da ferramenta', 'Decisão', 'Justificativa', 'Versão da regra']].concat(S.log.map(function (x) { return [x.quando, x.por, x.doc, x.descricao, x.evidencia, x.recomendacao, x.decisao, x.just, x.versaoRegra]; }));
+  }
+  function linhasItens() {
+    var P = pack();
+    var head = ['Prioridade', 'Grupo', 'Doc', 'Data', 'CFOP', 'Natureza', 'Fornecedor', 'CNPJ', 'NCM', 'Descrição', 'Qtd', 'Valor do item', 'Desconto', 'Valor contábil', 'CST ICMS escriturado', 'ICMS creditado', 'Crédito pelo valor de ICMS do item', 'ICMS do item', 'Ferramenta', 'ICMS em jogo', 'Motivo', 'Regras', 'Base legal', 'Alertas', 'Evidência pendente', 'Nível do vínculo', 'Amostra', 'Decisão humana', 'Responsável', 'Quando', 'Versão da regra'];
+    var rows = S.out.rows.slice().sort(function (a, b) { return b.cmp.score - a.cmp.score; });
+    return [head].concat(rows.map(function (r, i) {
+      var it = r.item, d = S.decisions[it.id];
+      return [i + 1, GRUPOS[r.cmp.grupo].nome, it.doc, it.data, it.cfop, r.res.naturezaLabel, it.fornecedor, it.cnpj, it.ncm, it.descricao, it.qtd, it.vitem != null ? it.vitem : it.vtotal, it.desconto || 0, it.vtotal, it.cstAtual, r.cmp.escriturado, r.cmp.inferido ? 'sim' : 'não', r.cmp.potencial, r.res.credit === true ? 'Credita' : r.res.credit === false ? 'Sem crédito' : 'Revisar', r.cmp.valor, r.res.reason, r.res.rules.join(', '), r.res.rules.map(function (id) { return P.rules[id] ? P.rules[id].base : ''; }).join(' | '), r.res.alerts.map(function (a) { return a.text; }).join(' | '), r.res.pend.map(function (c) { return P.evidences[c] || c; }).join('; '), r.res.evidenceLevel || '', r.amostra ? 'sim' : '', decTxt(d), d ? d.por : '', d ? d.quando : '', P.version];
+    }));
+  }
+  function exportXlsx() {
+    if (typeof XLSX === 'undefined') { msg('A biblioteca de planilhas não carregou.', true); return; }
+    var wb = XLSX.utils.book_new(), s = sum(), P = pack(), L = linhasItens();
+    var resumo = [['Validação gerencial das reclassificações para liberação do ICMS'], ['Cliente', $('#cliente').value], ['Competência', $('#competencia').value], ['Regras', 'v' + P.version + (P.status === 'rascunho' ? ' (rascunho, aguardando aprovação do responsável)' : P.aprovadoPor ? ' (aprovada por ' + P.aprovadoPor + ' em ' + P.aprovadoEm.split('-').reverse().join('/') + ')' : '')], ['Gerado em', new Date().toLocaleString('pt-BR')], [],
+      ['Grupo', 'Itens', 'ICMS em jogo (R$)']].concat(['maior', 'menor', 'semDecisao', 'revisado', 'concordancia'].map(function (k) { return [GRUPOS[k].nome, s.grupos[k][0], s.grupos[k][1]]; }))
+      .concat([[], ['Situação', gateInfo().liberado ? 'Liberado para o fechamento do ICMS' : 'Não liberado: ' + gateInfo().bloq.join(' ')], ['Itens', s.itens], ['Valor total', s.total], ['ICMS creditado (escriturado)', s.creditoEscriturado], [], ['A ferramenta apoia a decisão e não substitui o contador ou tributarista responsável. A legislação está em transição para o IBS e a CBS.']]);
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(resumo), 'Resumo');
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet(L), 'Itens');
+    var hd = ['Resultado', 'Doc', 'Data', 'CFOP', 'Natureza', 'Fornecedor', 'NCM', 'Descrição', 'Valor contábil', 'ICMS em jogo', 'Motivo', 'Evidência pendente', 'Alertas', 'Evidência informada', 'Decisão', 'Responsável', 'Quando', 'Justificativa'];
+    var aud = S.out.rows.filter(function (r) { return r.cmp.grupo !== 'concordancia' || S.decisions[r.item.id]; }).sort(function (a, b) { return b.cmp.score - a.cmp.score; }).map(function (r) {
+      var it = r.item, d = S.decisions[it.id];
+      return [GRUPOS[r.cmp.grupo].nome, it.doc, it.data, it.cfop, r.res.naturezaLabel, it.fornecedor, it.ncm, it.descricao, it.vtotal, r.cmp.valor, r.res.reason, r.res.pend.map(function (c) { return P.evidences[c] || c; }).join('; '), r.res.alerts.map(function (a) { return a.text; }).join(' | '), hasEvid(it.id) ? evTxt(S.evid[it.id]) : '', decTxt(d), d ? d.por : '', d ? d.quando : '', d ? d.just || '' : ''];
+    });
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([hd].concat(aud)), 'Auditoria');
+    XLSX.writeFile(wb, 'validacao-reclassificacao-' + ($('#competencia').value || 'periodo') + '.xlsx');
+  }
+
+  /* ---------------- sessão ---------------- */
+  function snapshot() {
+    return { v: 1, cliente: $('#cliente').value, competencia: $('#competencia').value, regras: $('#versaoRegras').value, items: S.items, evid: S.evid, decisions: S.decisions, log: S.log, responsavel: $('#responsavel').value, uf: $('#ufCliente').value, master: S.master.linhas,
+      cadastros: { politica: politicaAtual(), frota: $('#frota').value, polValor: $('#polValor').value, polVida: $('#polVida').value, polAmostra: $('#polAmostra').value, declarado: $('#declarado').value }, runAt: S.runAt };
+  }
+  function persist() { try { var s = JSON.stringify(snapshot()); if (s.length < 4500000) store(sessKey(), s); } catch (e) { /* sem armazenamento: segue */ } }
+  function applySnapshot(o) {
+    $('#cliente').value = o.cliente || ''; $('#competencia').value = o.competencia || '';
+    if (o.regras && REG.get(o.regras)) $('#versaoRegras').value = o.regras;
+    S.items = o.items || []; S.evid = o.evid || {}; S.decisions = o.decisions || {}; S.log = o.log || []; if (o.responsavel) $('#responsavel').value = o.responsavel; $('#ufCliente').value = o.uf || ''; S.master.linhas = o.master || []; rebuildMaster();
+    var c = o.cadastros || {};
+    renderPolitica(c.politica || {});
+    $('#frota').value = c.frota || ''; if (c.polValor) $('#polValor').value = c.polValor; if (c.polVida) $('#polVida').value = c.polVida; if (c.polAmostra) $('#polAmostra').value = c.polAmostra; $('#declarado').value = c.declarado || '';
+    var st = $('#stAnalista'); st.textContent = S.items.length + ' itens (sessão)'; st.className = 'drop-state ok';
+    $('#btnAnalisar').disabled = !S.items.length;
+  }
+  function importSession(txt) {
+    try { var o = JSON.parse(txt); if (!o || !o.items) throw new Error('arquivo sem itens'); applySnapshot(o); analisar(false); }
+    catch (e) { msg('Sessão inválida: ' + e.message, true); }
+  }
+  function novaApuracao() {
+    if (S.items.length && !confirm('Limpar a apuração atual? Exporte a sessão antes se quiser guardar as decisões.')) return;
+    S.items = []; S.out = null; S.analyzed = false; S.evid = {}; S.decisions = {}; S.log = []; S.open = {}; S.override = false;
+    ['stAnalista'].forEach(function (id) { $('#' + id).textContent = 'Nenhum arquivo'; $('#' + id).className = 'drop-state'; });
+    $('#secReconc').hidden = true; $('#secResultados').hidden = true; $('#mapWrap').hidden = true; RAW = null; $('#btnAnalisar').disabled = true; msg('');
+  }
+
+  function loadDemo() {
+    if (window.EXEMPLO) { applySnapshot(JSON.parse(JSON.stringify(window.EXEMPLO))); msg('Exemplo fictício carregado (Transportadora Exemplo). Clique em Analisar.'); return; }
+    fetch('data/exemplo-sintetico.json').then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(function (o) {
+      applySnapshot(o); msg('Exemplo fictício carregado (Transportadora Exemplo). Clique em Analisar.');
+    }).catch(function () { msg('O exemplo precisa ser aberto pelo site publicado (não funciona abrindo o arquivo direto do computador).', true); });
+  }
+
+  /* ---------------- inicialização ---------------- */
+  function init() {
+    var sel = $('#versaoRegras');
+    REG.versions().slice().reverse().forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = 'v' + v + (REG.get(v).status === 'rascunho' ? ' (rascunho)' : '') + (v === REG.latest() ? ' · atual' : ''); sel.appendChild(o); });
+    bindPick();
+    $('#btnAnalisar').addEventListener('click', function () { S.override = false; analisar(false); });
+    $('#btnNova').addEventListener('click', novaApuracao);
+    $('#btnDemo').addEventListener('click', loadDemo);
+    $('#btnSalvar').addEventListener('click', function () { download('sessao-' + ($('#competencia').value || 'periodo') + '.json', new Blob([JSON.stringify(snapshot())], { type: 'application/json' })); });
+    $('#btnMestreExport').addEventListener('click', exportMaster);
+    $('#btnXlsx').addEventListener('click', exportXlsx);
+    $('#btnCsv').addEventListener('click', function () { csv('itens-' + ($('#competencia').value || 'periodo') + '.csv', linhasItens()); });
+    $('#btnParecer').addEventListener('click', function () { if (!responsavel()) { msg('Informe o responsável no topo da tela para constar no parecer.', true); $('#responsavel').focus(); return; } selectTab('tParecer'); renderParecer(); window.print(); });
+    $('#tabela').addEventListener('click', onTableClick);
+    $('#tabela').addEventListener('keydown', function (e) { if ((e.key === 'Enter') && e.target.matches('tr.main')) { var id = +e.target.dataset.id; S.open[id] = !S.open[id]; renderItens(); } });
+    ['fGrupo', 'fNatureza', 'fSit'].forEach(function (id) { $('#' + id).addEventListener('change', function () { S.page = 0; renderItens(); }); });
+    $('#fBusca').addEventListener('input', function () { S.page = 0; renderItens(); });
+    $('#pgPrev').addEventListener('click', function () { S.page--; renderItens(); });
+    $('#pgNext').addEventListener('click', function () { S.page++; renderItens(); });
+    $$('.tabs button').forEach(function (b) { b.addEventListener('click', function () { selectTab(b.dataset.tab); }); });
+    ['polValor', 'polVida', 'polAmostra', 'frota'].forEach(function (n) {
+      $$('[name=' + n + '],#' + n).forEach(function (el) { el.addEventListener('change', function () { if (S.analyzed) rerun(); }); });
+    });
+    $('#competencia').addEventListener('change', function () {
+      var raw = store(sessKey()); if (raw && !S.items.length) { try { applySnapshot(JSON.parse(raw)); msg('Sessão salva neste navegador restaurada. Clique em Analisar.'); } catch (e) { /* ignora */ } }
+    });
+    $('#versaoRegras').addEventListener('change', function () { renderPolitica(); if (S.analyzed) rerun(); });
+    $('#polNatureza').addEventListener('change', function () { if (S.analyzed) rerun(); });
+    $('#responsavel').value = store('recl:responsavel') || '';
+    $('#ufCliente').addEventListener('change', function () { if (S.analyzed) rerun(); });
+    ['#cliente', '#competencia', '#responsavel'].forEach(function (id) { $(id).addEventListener('input', function () { if (S.analyzed && S.out) renderParecer(); }); });
+    $('#responsavel').addEventListener('change', function () { store('recl:responsavel', responsavel()); });
+    renderPolitica();
+    rebuildMaster();
+  }
+  function selectTab(id) {
+    $$('.tabs button').forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === id ? 'true' : 'false'); });
+    $$('.tab').forEach(function (t) { t.hidden = t.id !== id; });
+  }
+  init();
+})();
+
+</script>
+</body>
+</html>
